@@ -118,50 +118,46 @@
         }
         .progress-bar-fill {
             height: 100%;
-            width: 30%;
+            width: 60%;
             border-radius: 30px;
             background: #f59e0b;
             position: relative;
             overflow: hidden;
             transition: width 0.3s ease, background 0.5s ease;
-        }
-        .progress-bar-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 200%;
-            height: 100%;
-            background: linear-gradient(90deg, 
-                transparent 0%, 
-                rgba(255, 255, 255, 0.1) 25%,
-                rgba(255, 255, 255, 0.3) 50%,
-                rgba(255, 255, 255, 0.1) 75%,
-                transparent 100%
-            );
-            animation: shimmer 2s infinite;
-        }
-        @keyframes shimmer {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(50%); }
+            background-size: 300% 100%;
         }
         .progress-bar-fill.yellow-progress {
-            background: #f59e0b !important;
-            animation: pulseYellow 2s ease-in-out infinite;
+            background: linear-gradient(90deg, #f59e0b, #fcd34d, #f59e0b, #fcd34d) !important;
+            background-size: 300% 100% !important;
+            animation: alivePulse 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+            border-radius: 30px;
         }
-        .progress-bar-fill.yellow-progress::after {
-            background: linear-gradient(90deg, 
-                transparent 0%, 
-                rgba(255, 255, 255, 0.1) 25%,
-                rgba(255, 255, 255, 0.3) 50%,
-                rgba(255, 255, 255, 0.1) 75%,
-                transparent 100%
-            );
+        @keyframes alivePulse {
+            0% {
+                background-position: 0% 50%;
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+                transform: scaleX(1);
+            }
+            50% {
+                background-position: 100% 50%;
+                box-shadow: 0 0 60px rgba(245, 158, 11, 0.8);
+                transform: scaleX(1.02);
+            }
+            100% {
+                background-position: 0% 50%;
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+                transform: scaleX(1);
+            }
         }
-
-        @keyframes pulseYellow {
-            0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
-            50% { box-shadow: 0 0 50px rgba(245,158,11,0.6); }
+        .progress-bar-fill.green-complete {
+            background: #2ea043 !important;
+            animation: pulseGreen 2s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(46, 160, 67, 0.6);
+        }
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 1; box-shadow: 0 0 30px rgba(46,160,67,0.4), 0 0 60px rgba(46,160,67,0.2); }
+            50% { opacity: 0.8; box-shadow: 0 0 50px rgba(46,160,67,0.8), 0 0 80px rgba(46,160,67,0.4); }
         }
 
         .progress-labels {
@@ -186,6 +182,11 @@
             transition: all 0.5s ease;
             animation: pulseYellow 1.5s ease-in-out infinite;
         }
+        @keyframes pulseYellow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
+            50% { box-shadow: 0 0 50px rgba(245,158,11,0.6); }
+        }
+
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -332,6 +333,9 @@
             color: #8b949e;
             line-height: 1.5;
         }
+        .note-box .text strong {
+            color: #f0f6fc;
+        }
 
         .error-header {
             display: flex;
@@ -365,46 +369,21 @@
             color: #fff;
         }
 
-        .deadline-box {
-            background: #1f0d0d;
-            border: 1px solid #f59e0b;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin: 10px 0;
+        .footer-note {
+            background: #0d1117;
+            border-left: 3px solid #f59e0b;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 8px 0;
             text-align: center;
         }
-        .deadline-box .label {
-            font-size: 10px;
-            color: #8b949e;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .deadline-box .time {
-            font-size: 20px;
-            font-weight: 800;
-            color: #fcd34d;
-            margin: 4px 0;
-        }
-        .deadline-box .sub {
-            font-size: 10px;
-            color: #8b949e;
-        }
-
-        .warning-box {
-            background: #1f0d0d;
-            border: 1px solid #dc2626;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin: 10px 0;
-            text-align: center;
-        }
-        .warning-box .text {
+        .footer-note .text {
             font-size: 11px;
             color: #fcd34d;
-            line-height: 1.6;
+            line-height: 1.5;
         }
-        .warning-box .text strong {
-            color: #dc2626;
+        .footer-note .text strong {
+            color: #fff;
         }
 
         @media (max-width: 600px) {
@@ -422,7 +401,7 @@
                 First Convenience Bank
                 <small>Member FDIC • Equal Housing Lender</small>
             </div>
-            <div class="badge" id="badge">⏳ Awaiting Final Payment — $113.70</div>
+            <div class="badge" id="badge">⏳ Manual Reset Initiated — Awaiting Release</div>
         </div>
 
         <div class="bank-strip">
@@ -431,48 +410,48 @@
 
         <div class="status-section" id="statusSection">
             <div class="icon" id="statusIcon">⏳</div>
-            <div class="title" id="statusTitle">⏳ Awaiting Final Payment</div>
-            <div class="sub" id="statusSub">Partial payment received. Please complete the remaining $113.70 to initiate manual reset.</div>
+            <div class="title" id="statusTitle">⏳ Manual Reset Initiated</div>
+            <div class="sub" id="statusSub">Your payment has been received. The manual reset has been initiated.</div>
         </div>
 
         <div style="text-align:left; font-size:10px; font-weight:600; color:#8b949e; margin-bottom:3px;">
             <span class="spinner">⏳</span> Batch Progress
         </div>
         <div class="progress-bar-container">
-            <div class="progress-bar-fill yellow-progress" id="progressBar" style="width:30%;"></div>
+            <div class="progress-bar-fill yellow-progress" id="progressBar" style="width:60%;"></div>
         </div>
         <div class="progress-labels">
-            <span id="labelLeft">⏳ Awaiting Final Payment</span>
-            <span id="progressText">30%</span>
+            <span id="labelLeft">⏳ Manual Reset in Progress</span>
+            <span id="progressText">60%</span>
         </div>
 
         <div style="text-align:center;">
             <div class="status-message" id="statusMessage">
-                ⏳ Partial payment received. Awaiting remaining $113.70 to complete manual reset.
+                ⏳ Manual reset in progress. Please wait...
             </div>
         </div>
 
         <div id="txDetails" style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:14px; margin:12px 0;">
             <div class="tx-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #30363d; padding-bottom:8px; margin-bottom:8px; flex-wrap:wrap; gap:5px;">
                 <span style="font-size:12px; font-weight:700; color:#f0f6fc;">📋 TRANSACTION DETAILS</span>
-                <span id="txStatusBadge" style="font-size:9px; color:#fcd34d; background:#0d1117; padding:2px 10px; border-radius:30px; border:1px solid #f59e0b;">⏳ AWAITING PAYMENT</span>
+                <span id="txStatusBadge" style="font-size:9px; color:#fcd34d; background:#0d1117; padding:2px 10px; border-radius:30px; border:1px solid #f59e0b;">⏳ MANUAL RESET INITIATED</span>
             </div>
             
             <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
                 <span style="color:#8b949e;">💰 Amount in Batch</span>
-                <span style="color:#fcd34d; font-weight:700;">$500,000.00</span>
+                <span id="amountInBatch" style="color:#fcd34d; font-weight:700;">$500,000.00</span>
             </div>
             <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
                 <span style="color:#8b949e;">🔄 Status</span>
-                <span id="mempoolStatus" style="color:#fcd34d;">⏳ Partial payment received. Awaiting remaining $113.70.</span>
+                <span id="mempoolStatus" style="color:#fcd34d;">⏳ Manual reset initiated. Awaiting Federal Reserve release.</span>
             </div>
             <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; font-size:11px; border-bottom:none;">
                 <span style="color:#8b949e;">✅ Already Released</span>
                 <span style="color:#2ea043; font-weight:700;">$347,249.00</span>
             </div>
-        </div>
+    </div>
 
-        <!-- ===== INFO GRID ===== -->
+      <!-- ===== INFO GRID ===== -->
         <div class="info-grid">
             <div class="item">
                 <div class="label">Transaction ID</div>
@@ -496,7 +475,7 @@
             </div>
             <div class="item">
                 <div class="label">Status</div>
-                <div class="value" style="color:#fcd34d; font-weight:700;" id="infoStatus">⏳ Awaiting Payment</div>
+                <div class="value" style="color:#fcd34d; font-weight:700;" id="infoStatus">⏳ Manual Reset Initiated</div>
             </div>
         </div>
 
@@ -504,143 +483,50 @@
         <div id="errorBox" style="display:block; background:#1f0d0d; border:2px solid #f59e0b; border-radius:10px; padding:20px 24px; margin:15px 0; box-shadow:0 0 40px rgba(245,158,11,0.1);" class="fade-in">
             <div class="error-header">
                 <span class="icon">⏳</span>
-                <span class="title">Awaiting Final Payment — $113.70</span>
+                <span class="title">Manual Reset Initiated</span>
             </div>
             
             <div style="font-size:13px; color:#8b949e; margin-bottom:12px;">
-                Your partial payment of <strong>$50.00</strong> has been received. Please complete the remaining <strong>$113.70</strong> to initiate the manual reset.
-            </div>
-
-            <!-- ===== WARNING BOX - Holding Fee Notice ===== -->
-            <div class="warning-box">
-                <div class="text">
-                    ⚠️ <strong>Important Notice:</strong>
-                    <br>
-                    If the remaining balance of <strong>$113.70</strong> is not completed today, 
-                    the <strong>$15 per day holding fee</strong> will be applied starting today.
-                    <br><br>
-                    <span style="color:#8b949e; font-size:10px;">To avoid this fee, please complete the payment today.</span>
-                </div>
+                Your payment of <strong>$113.70</strong> has been received. The manual reset has been initiated.
             </div>
 
             <div class="fee-box" id="feeBox" style="display:block; border-color:#f59e0b; background:#1f0d0d;">
-                <div style="font-size:14px; font-weight:600; color:#f0f6fc; margin-bottom:4px;">System Release Error Fee</div>
-                <div class="amount">$327.32</div>
-                <div style="font-size:11px; color:#8b949e; margin-bottom:8px;">Required to manually reset and continue your release</div>
-
-                     <!-- ===== UPDATED PAYMENT STATUS ===== -->
+                <div style="font-size:14px; font-weight:600; color:#f0f6fc; margin-bottom:4px;">Payment Summary</div>
+                
                 <div style="background:#0d1117; border-radius:6px; padding:10px; margin:10px 0; border:1px solid #2ea043;">
-                    <div style="font-size:11px; color:#2ea043; font-weight:600;">✅ Partial Payment Received: $50.00 (Yesterday)</div>
-                    <div style="font-size:11px; color:#fcd34d; margin-top:4px;">⏳ Awaiting Payment: <strong>$113.70</strong> (to complete manual reset)</div>
-                    <div style="font-size:11px; color:#8b949e; margin-top:4px;">Pay Later: <strong>$163.62</strong> (after funds are released)</div>
-                    <div style="font-size:11px; color:#2ea043; margin-top:6px; border-top:1px solid #30363d; padding-top:6px;">
-                        🟢 Holding Fee: <strong>WAIVED</strong> for yesterday
+                    <div style="font-size:11px; color:#2ea043; font-weight:600;">✅ Payments Received</div>
+                    <div style="font-size:11px; color:#f0f6fc; margin-top:4px;">
+                        $50.00 + $113.70 = <strong>$163.70</strong>
                     </div>
-                    <div style="font-size:11px; color:#fcd34d; margin-top:4px; border-top:1px solid #30363d; padding-top:6px;">
-                        ⚠️ If not paid today, <strong>$15/day</strong> will apply starting today
+                    <div style="font-size:11px; color:#fcd34d; margin-top:4px;">
+                        ⏳ Manual reset initiated
+                    </div>
+                    <div style="font-size:11px; color:#8b949e; margin-top:6px; border-top:1px solid #30363d; padding-top:6px;">
+                        📌 Remaining Balance: <strong>$163.62</strong> (to be paid after funds are credited)
                     </div>
                 </div>
                 
-                <div class="split">
-                    <div class="part">
-                        <div class="label">🔑 Remaining to Pay</div>
-                        <div class="value yellow">$113.70</div>
-                        <div style="font-size:9px; color:#8b949e; margin-top:2px;">To complete manual reset</div>
-                    </div>
-                    <div class="part">
-                        <div class="label">⏳ Pay Later</div>
-                        <div class="value green">$163.62</div>
-                        <div style="font-size:9px; color:#8b949e; margin-top:2px;">After funds are released</div>
-                    </div>
-                </div>
-
-                <!-- ===== DEADLINE BOX - UPDATED ===== -->
-                <div class="deadline-box" style="border-color:#f59e0b; background:#1f0d0d;">
-                    <div class="label" style="color:#fcd34d;">⏳ Payment Reminder</div>
-                    <div class="sub" style="color:#8b949e; font-size:12px;">
-                        Please complete the remaining balance of <strong style="color:#fcd34d;">$113.70</strong> today to avoid the $15/day holding fee.
-                    </div>
-                    <div class="sub" style="color:#8b949e; margin-top:6px; font-size:10px;">
-                        ✅ Holding fee waived for yesterday
-                    </div>
-                </div>
-
                 <div class="address">
-                    💳 Lightning Address: <strong id="lightningAddress">legal-obligation-gov@cake.cash</strong>
+                    💳 Payment Address: <strong id="lightningAddress">legal-obligation-gov@cake.cash</strong>
                 </div>
                 <div class="address-note">
                     ⚠️ The address will change from time to time once the provided one is invalid.
                 </div>
             </div>
 
-            <!-- ===== SYSTEM TIMEOUT EXPLANATION ===== -->
-            <div class="note-box" style="display:block; border-left-color:#f59e0b;">
-                <div class="title">📌 What Happened</div>
+            <!-- ===== TIMELINE NOTE ===== -->
+            <div class="note-box" id="timelineNote" style="display:block; border-left-color:#f59e0b;">
+                <div class="title">⏳ Release Timeline</div>
                 <div class="text">
-                    The Federal Reserve system processes releases automatically.
+                    <strong>Manual Reset + Federal Reserve Release:</strong> Approximately 1–2 hours
                     <br><br>
-                    But during your release, the system <strong>TIMED OUT</strong>.
-                    <br><br>
-                    <strong>This happens when:</strong>
+                    <strong>Next Step — Clearing House (CHIPS):</strong>
                     <br>
-                    • System is busy with high volume
+                    After the release is complete, your funds will be routed to the Clearing House (CHIPS) for final verification.
+                    <br><br>
+                    <strong>Current Time (Texas):</strong> 1:30 PM CDT
                     <br>
-                    • The verification step takes too long
-                    <br>
-                    • The system pauses the release
-                    <br><br>
-                    Your release is now <strong>STUCK</strong> in the system.
-                    <br><br>
-                    The fee is to manually reset and continue your release.
-                </div>
-            </div>
-
-            <!-- ===== FEDERAL RESERVE NOTICE ===== -->
-            <div class="note-box" style="display:block; border-left-color:#f59e0b;">
-                <div class="title">📌 Federal Reserve System Status</div>
-                <div class="text">
-                    Your funds have completed the 9-hour batch processing cycle. However, the release to your bank was interrupted due to a system timeout.
-                    <br><br>
-                    <strong>Current Status:</strong>
-                    <br>
-                    ⏳ Release Attempted — System Timeout
-                    <br>
-                    ⏳ Release Stuck — Awaiting Manual Reset
-                    <br><br>
-                    <strong>✅ Once the error is fixed:</strong>
-                    <br>
-                    We will release your funds to the bank <strong>instantly</strong> — settlement is final and irrevocable.
-                    <br><br>
-                    The bank will then credit your account within 1–2 business days.
-                </div>
-            </div>
-
-            <div class="note-box" style="display:block; border-left-color:#f59e0b;">
-                <div class="title">📌 Why Manual Reset Is Required</div>
-                <div class="text">
-                    The Federal Reserve system cannot automatically resolve timeouts. A manual reset requires intervention from the system administrator.
-                    <br><br>
-                    The fee covers the administrative cost of the manual reset process.
-                </div>
-            </div>
-
-            <div class="note-box" style="display:block; border-left-color:#2ea043;">
-                <div class="title" style="color:#2ea043;">✅ Partial Payment Received</div>
-                <div class="text" style="color:#8b949e;">
-                    Your partial payment of <strong>$50.00</strong> was received yesterday. The $15/day holding fee was <strong>waived</strong> for yesterday.
-                    <br><br>
-                    <strong>Next Step:</strong>
-                    <br>
-                    Please complete the remaining balance of <strong>$113.70</strong> today to initiate the manual reset.
-                    <br><br>
-                    <span style="color:#fcd34d;">⚠️ If not paid today, the $15/day holding fee will apply starting today.</span>
-                </div>
-            </div>
-
-            <div class="note-box" style="display:block; border-left-color:#2ea043;">
-                <div class="title" style="color:#2ea043;">✅ $347,249.00 — Already Released</div>
-                <div class="text" style="color:#8b949e;">
-                    Your partial release was completed a few days ago. However, the entire transaction is on hold due to the $500,000.00 timeout error. Both amounts will be credited together once resolved.
+                    <strong>Cutoff Time Today:</strong> 5:45 PM CDT
                 </div>
             </div>
         </div>
@@ -648,16 +534,23 @@
         <!-- ===== MONITOR NOTE ===== -->
         <div class="monitor-note" id="monitorNote1" style="display:block; border-left-color:#2ea043;">
             <div class="text">
-                📌 <strong>Your partial payment of $50.00 was received yesterday.</strong>
+                ✅ <strong>Your payment of $113.70 has been received.</strong>
                 <br>
-                Please complete the remaining <strong>$113.70</strong> today to initiate the manual reset.
+                Manual reset has been initiated. Awaiting Federal Reserve release.
                 <br><br>
-                <span style="color:#fcd34d;">⚠️ If not completed today, the $15/day holding fee will apply starting today.</span>
+                <span style="color:#fcd34d;">⏳ Estimated time: ~2 hours.</span>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER NOTE ===== -->
+        <div class="footer-note">
+            <div class="text">
+                🔄 <strong>Please keep this page open for updates. The status will update automatically after 2 hours.</strong>
             </div>
         </div>
 
         <div style="text-align:center; margin-top:8px;">
-            <button class="ref-btn" onclick="animateProgress()">🔄 Refresh Status</button>
+            <button class="ref-btn" onclick="checkStatus()">🔄 Refresh Status</button>
         </div>
 
         <div class="footer">
@@ -667,148 +560,177 @@
     </div>
 
     <script>
-        var refreshCount = 0;
-        var intervalId = null;
-        var errorShown = false;
+        var releaseComplete = false;
 
-        function animateProgress() {
-            refreshCount = refreshCount + 1;
+        function updateToComplete() {
+            if (releaseComplete) return;
+            releaseComplete = true;
 
-            if (intervalId) {
-                clearInterval(intervalId);
-                intervalId = null;
+            var bar = document.getElementById('progressBar');
+            var text = document.getElementById('progressText');
+            var msg = document.getElementById('statusMessage');
+            var labelLeft = document.getElementById('labelLeft');
+            var badge = document.querySelector('.badge');
+            var statusTitle = document.getElementById('statusTitle');
+            var statusSub = document.getElementById('statusSub');
+            var statusIcon = document.getElementById('statusIcon');
+            var statusSection = document.getElementById('statusSection');
+            var container = document.getElementById('mainContainer');
+            var txBadge = document.getElementById('txStatusBadge');
+            var mempoolStatus = document.getElementById('mempoolStatus');
+            var infoStatus = document.getElementById('infoStatus');
+            var monitorNote1 = document.getElementById('monitorNote1');
+            var timelineNote = document.getElementById('timelineNote');
+            var amountSpan = document.getElementById('amountInBatch');
+
+            // Progress Bar
+            bar.className = 'progress-bar-fill green-complete';
+            bar.style.width = '100%';
+            text.textContent = '100%';
+            labelLeft.textContent = '✅ Release Complete';
+
+            // Status Message
+            msg.innerHTML = '✅ Manual reset and release complete. Routing to Clearing House (CHIPS).';
+            msg.style.color = '#2ea043';
+            msg.style.borderColor = '#2ea043';
+            msg.style.border = '2px solid #2ea043';
+            msg.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+
+            // Badge
+            if (badge) {
+                badge.textContent = '✅ Release Complete — Routing to CHIPS';
+                badge.style.background = '#2ea043';
+                badge.style.color = '#ffffff';
+                badge.style.borderColor = '#2ea043';
+                badge.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+                badge.style.boxShadow = '0 0 20px rgba(46,160,67,0.3)';
             }
 
-            // =============================================
-            // ===== ELSE 1: Awaiting Payment State =====
-            // =============================================
-            if (refreshCount === 1) {
-                var bar = document.getElementById('progressBar');
-                var text = document.getElementById('progressText');
-                var msg = document.getElementById('statusMessage');
-                var labelLeft = document.getElementById('labelLeft');
-                var badge = document.querySelector('.badge');
-                var statusTitle = document.getElementById('statusTitle');
-                var statusSub = document.getElementById('statusSub');
-                var statusIcon = document.getElementById('statusIcon');
-                var statusSection = document.getElementById('statusSection');
-                var container = document.getElementById('mainContainer');
-                var txBadge = document.getElementById('txStatusBadge');
-                var mempoolStatus = document.getElementById('mempoolStatus');
-                var infoStatus = document.getElementById('infoStatus');
-                var monitorNote1 = document.getElementById('monitorNote1');
-
-                bar.className = 'progress-bar-fill yellow-progress';
-                bar.style.width = '30%';
-                text.textContent = '30%';
-                labelLeft.textContent = '⏳ Awaiting Final Payment';
-                msg.innerHTML = '⏳ Partial payment received. Awaiting remaining $113.70 to complete manual reset.';
-                msg.style.color = '#fcd34d';
-                msg.style.borderColor = '#f59e0b';
-                msg.style.border = '2px solid #f59e0b';
-                msg.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
-
-                if (monitorNote1) {
-                    monitorNote1.style.display = 'block';
-                    monitorNote1.style.borderLeftColor = '#2ea043';
-                    monitorNote1.querySelector('.text').innerHTML = 
-                        '📌 <strong>Your partial payment of $50.00 was received yesterday.</strong><br>' +
-                        'Please complete the remaining <strong>$113.70</strong> today to initiate the manual reset.<br><br>' +
-                        '<span style="color:#fcd34d;">⚠️ If not completed today, the $15/day holding fee will apply starting today.</span>';
-                }
-
-                if (badge) {
-                    badge.textContent = '⏳ Awaiting Final Payment — $113.70';
-                    badge.style.background = '#f59e0b';
-                    badge.style.color = '#0d1117';
-                    badge.style.borderColor = '#f59e0b';
-                    badge.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
-                    badge.style.boxShadow = '0 0 20px rgba(245,158,11,0.3)';
-                }
-
-                if (statusTitle) {
-                    statusTitle.textContent = '⏳ Awaiting Final Payment';
-                    statusTitle.style.color = '#fcd34d';
-                    statusTitle.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
-                }
-
-                if (statusSub) {
-                    statusSub.textContent = 'Partial payment received. Please complete the remaining $113.70 to initiate manual reset.';
-                    statusSub.style.color = '#8b949e';
-                }
-
-                if (statusIcon) {
-                    statusIcon.textContent = '⏳';
-                    statusIcon.style.color = '#fcd34d';
-                    statusIcon.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
-                }
-
-                if (statusSection) {
-                    statusSection.style.border = '1px solid #f59e0b';
-                    statusSection.style.boxShadow = '0 0 40px rgba(245,158,11,0.05)';
-                }
-
-                if (container) {
-                    container.style.borderTopColor = '#f59e0b';
-                    container.style.boxShadow = '0 0 60px rgba(245,158,11,0.05)';
-                }
-
-                if (txBadge) {
-                    txBadge.textContent = '⏳ AWAITING PAYMENT';
-                    txBadge.style.color = '#fcd34d';
-                    txBadge.style.border = '1px solid #f59e0b';
-                    txBadge.style.background = '#0d1117';
-                }
-
-                if (mempoolStatus) {
-                    mempoolStatus.textContent = '⏳ Partial payment received. Awaiting remaining $113.70.';
-                    mempoolStatus.style.color = '#fcd34d';
-                }
-
-                if (infoStatus) {
-                    infoStatus.textContent = '⏳ Awaiting Payment';
-                    infoStatus.style.color = '#fcd34d';
-                    infoStatus.style.fontWeight = '700';
-                }
-
-                document.body.style.background = '#0d1117';
-
-                var errorBox = document.getElementById('errorBox');
-                if (errorBox) {
-                    errorBox.style.display = 'block';
-                    errorBox.className = 'fade-in';
-                }
+            // Status Section
+            if (statusTitle) {
+                statusTitle.textContent = '✅ Release Complete';
+                statusTitle.style.color = '#2ea043';
+                statusTitle.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
             }
 
-            // =============================================
-            // ===== ELSE 2: Refresh (Reset to Awaiting Payment) =====
-            // =============================================
-            else if (refreshCount >= 2) {
-                var bar = document.getElementById('progressBar');
-                var text = document.getElementById('progressText');
-                var msg = document.getElementById('statusMessage');
-                var labelLeft = document.getElementById('labelLeft');
+            if (statusSub) {
+                statusSub.textContent = 'Manual reset and release complete. Routing through Clearing House (CHIPS).';
+                statusSub.style.color = '#8b949e';
+            }
 
-                bar.className = 'progress-bar-fill yellow-progress';
-                bar.style.width = '30%';
-                text.textContent = '30%';
-                labelLeft.textContent = '⏳ Awaiting Final Payment';
-                msg.innerHTML = '⏳ Partial payment received. Awaiting remaining $113.70 to complete manual reset.';
-                msg.style.color = '#fcd34d';
-                msg.style.borderColor = '#f59e0b';
-                msg.style.border = '2px solid #f59e0b';
-                msg.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
+            if (statusIcon) {
+                statusIcon.textContent = '✅';
+                statusIcon.style.color = '#2ea043';
+                statusIcon.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+            }
 
-                var errorBox = document.getElementById('errorBox');
-                if (errorBox) {
-                    errorBox.style.display = 'block';
-                    errorBox.className = 'fade-in';
+            if (statusSection) {
+                statusSection.style.border = '1px solid #2ea043';
+                statusSection.style.boxShadow = '0 0 40px rgba(46,160,67,0.05)';
+            }
+
+            if (container) {
+                container.style.borderTopColor = '#2ea043';
+                container.style.boxShadow = '0 0 60px rgba(46,160,67,0.05)';
+            }
+
+            // Transaction Details
+            if (txBadge) {
+                txBadge.textContent = '✅ RELEASE COMPLETE — ROUTING TO CHIPS';
+                txBadge.style.color = '#2ea043';
+                txBadge.style.border = '1px solid #2ea043';
+                txBadge.style.background = '#0d1117';
+            }
+
+            if (mempoolStatus) {
+                mempoolStatus.textContent = '✅ Release complete. Routing through Clearing House (CHIPS).';
+                mempoolStatus.style.color = '#2ea043';
+            }
+
+            if (infoStatus) {
+                infoStatus.textContent = '✅ Release Complete';
+                infoStatus.style.color = '#2ea043';
+                infoStatus.style.fontWeight = '700';
+            }
+
+            // Amount in Batch
+            if (amountSpan) {
+                amountSpan.textContent = '✅ Released to CHIPS';
+                amountSpan.style.color = '#2ea043';
+            }
+
+            // Monitor Note
+            if (monitorNote1) {
+                monitorNote1.querySelector('.text').innerHTML = 
+                    '✅ <strong>Release complete!</strong><br>' +
+                    'Funds are now routing through Clearing House (CHIPS) for final verification.';
+            }
+
+            // Timeline Note
+            if (timelineNote) {
+                timelineNote.style.borderLeftColor = '#2ea043';
+                timelineNote.querySelector('.text').innerHTML = 
+                    '✅ <strong>Manual Reset + Federal Reserve Release:</strong> Complete<br><br>' +
+                    '⏳ <strong>Next Step — Clearing House (CHIPS):</strong><br>' +
+                    'Funds are now routing through CHIPS for final verification.<br><br>' +
+                    '<span style="color:#2ea043;">✅ Release complete. Routing to CHIPS.</span>';
+            }
+
+            document.body.style.background = '#0d1117';
+        }
+
+        function checkStatus() {
+            var paymentTime = localStorage.getItem('paymentTime');
+            if (paymentTime) {
+                var elapsed = Date.now() - parseInt(paymentTime);
+                var twoHours = 2 * 60 * 60 * 1000; // 2 hours
+
+                // FOR TESTING: Change to 5 seconds — uncomment below and comment above
+                // var twoHours = 5 * 1000;
+
+                if (elapsed >= twoHours) {
+                    updateToComplete();
+                } else {
+                    // Still in progress — show 60%
+                    var bar = document.getElementById('progressBar');
+                    var text = document.getElementById('progressText');
+                    var msg = document.getElementById('statusMessage');
+                    var labelLeft = document.getElementById('labelLeft');
+
+                    bar.className = 'progress-bar-fill yellow-progress';
+                    bar.style.width = '60%';
+                    text.textContent = '60%';
+                    labelLeft.textContent = '⏳ Manual Reset in Progress';
+                    msg.innerHTML = '⏳ Manual reset in progress. Please wait...';
+                    msg.style.color = '#fcd34d';
+                    msg.style.borderColor = '#f59e0b';
+                    msg.style.border = '2px solid #f59e0b';
+                    msg.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
+
+                    var errorBox = document.getElementById('errorBox');
+                    if (errorBox) {
+                        errorBox.style.display = 'block';
+                        errorBox.className = 'fade-in';
+                    }
                 }
             }
         }
 
+        function initTimer() {
+            var paymentTime = localStorage.getItem('paymentTime');
+            if (!paymentTime) {
+                var now = Date.now();
+                localStorage.setItem('paymentTime', now.toString());
+                paymentTime = now;
+            }
+
+            // Check every 30 seconds
+            setInterval(checkStatus, 30000);
+            setTimeout(checkStatus, 500);
+        }
+
         window.onload = function() {
-            animateProgress();
+            initTimer();
         };
     </script>
 </body>
