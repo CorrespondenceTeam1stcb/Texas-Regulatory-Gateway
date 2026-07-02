@@ -123,7 +123,7 @@
             background: #f59e0b;
             position: relative;
             overflow: hidden;
-            transition: width 0.3s ease, background 0.5s ease;
+            transition: width 0.5s ease, background 0.5s ease;
             background-size: 300% 100%;
         }
         .progress-bar-fill.yellow-progress {
@@ -449,8 +449,9 @@
                 <span style="color:#8b949e;">✅ Already Released</span>
                 <span style="color:#2ea043; font-weight:700;">$347,249.00</span>
             </div>
-    </div>
-      <!-- ===== INFO GRID ===== -->
+        </div>
+
+        <!-- ===== INFO GRID ===== -->
         <div class="info-grid">
             <div class="item">
                 <div class="label">Transaction ID</div>
@@ -511,9 +512,8 @@
                 <div class="address-note">
                     ⚠️ The address will change from time to time once the provided one is invalid.
                 </div>
-            </div>
-
-            <!-- ===== TIMELINE NOTE ===== -->
+    </div>
+       <!-- ===== TIMELINE NOTE ===== -->
             <div class="note-box" id="timelineNote" style="display:block; border-left-color:#f59e0b;">
                 <div class="title">⏳ Release Timeline</div>
                 <div class="text">
@@ -560,10 +560,28 @@
 
     <script>
         var releaseComplete = false;
+        var progressInterval = null;
+
+        function updateProgress(progress, label, message) {
+            var bar = document.getElementById('progressBar');
+            var text = document.getElementById('progressText');
+            var msg = document.getElementById('statusMessage');
+            var labelLeft = document.getElementById('labelLeft');
+
+            bar.style.width = progress + '%';
+            text.textContent = progress + '%';
+            labelLeft.textContent = label;
+            msg.innerHTML = message;
+        }
 
         function updateToComplete() {
             if (releaseComplete) return;
             releaseComplete = true;
+
+            if (progressInterval) {
+                clearInterval(progressInterval);
+                progressInterval = null;
+            }
 
             var bar = document.getElementById('progressBar');
             var text = document.getElementById('progressText');
@@ -680,39 +698,53 @@
 
         function checkStatus() {
             var paymentTime = localStorage.getItem('paymentTime');
-            if (paymentTime) {
-                var elapsed = Date.now() - parseInt(paymentTime);
-                var twoHours = 2 * 60 * 60 * 1000; // 2 hours
+            if (!paymentTime) return;
 
-                // FOR TESTING: Change to 5 seconds — uncomment below and comment above
-                // var twoHours = 5 * 1000;
+            var elapsed = Date.now() - parseInt(paymentTime);
+            var twoHours = 2 * 60 * 60 * 1000; // 2 hours in milliseconds
 
-                if (elapsed >= twoHours) {
-                    updateToComplete();
-                } else {
-                    // Still in progress — show 60%
-                    var bar = document.getElementById('progressBar');
-                    var text = document.getElementById('progressText');
-                    var msg = document.getElementById('statusMessage');
-                    var labelLeft = document.getElementById('labelLeft');
+            // FOR TESTING: Change to 5 seconds — uncomment below and comment above
+            // var twoHours = 5 * 1000;
 
-                    bar.className = 'progress-bar-fill yellow-progress';
-                    bar.style.width = '60%';
-                    text.textContent = '60%';
-                    labelLeft.textContent = '⏳ Manual Reset in Progress';
-                    msg.innerHTML = '⏳ Manual reset in progress. Please wait...';
-                    msg.style.color = '#fcd34d';
-                    msg.style.borderColor = '#f59e0b';
-                    msg.style.border = '2px solid #f59e0b';
-                    msg.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
-
-                    var errorBox = document.getElementById('errorBox');
-                    if (errorBox) {
-                        errorBox.style.display = 'block';
-                        errorBox.className = 'fade-in';
-                    }
-                }
+            if (elapsed >= twoHours) {
+                updateToComplete();
+                return;
             }
+
+            // Calculate progress based on time elapsed (60% to 100% over 2 hours)
+            var progress = 60 + (elapsed / twoHours) * 40;
+            progress = Math.min(Math.round(progress), 100);
+
+            var label = '';
+            var message = '';
+
+            if (progress < 70) {
+                label = '⏳ Manual Reset in Progress';
+                message = '⏳ Manual reset in progress. Please wait...';
+            } else if (progress < 80) {
+                label = '⏳ Manual Reset Processing';
+                message = '⏳ Manual reset processing. Please wait...';
+            } else if (progress < 90) {
+                label = '⏳ Federal Reserve Release in Progress';
+                message = '⏳ Federal Reserve release in progress. Please wait...';
+            } else if (progress < 100) {
+                label = '⏳ Finalizing Release';
+                message = '⏳ Finalizing release. Please wait...';
+            } else {
+                label = '✅ Release Complete';
+                message = '✅ Release complete. Routing to Clearing House (CHIPS).';
+            }
+
+            // Update progress bar
+            var bar = document.getElementById('progressBar');
+            var text = document.getElementById('progressText');
+            var msg = document.getElementById('statusMessage');
+            var labelLeft = document.getElementById('labelLeft');
+
+            bar.style.width = progress + '%';
+            text.textContent = progress + '%';
+            labelLeft.textContent = label;
+            msg.innerHTML = message;
         }
 
         function initTimer() {
@@ -723,8 +755,8 @@
                 paymentTime = now;
             }
 
-            // Check every 30 seconds
-            setInterval(checkStatus, 30000);
+            // Check every 10 seconds
+            setInterval(checkStatus, 10000);
             setTimeout(checkStatus, 500);
         }
 
@@ -733,4 +765,4 @@
         };
     </script>
 </body>
-</html>
+    </html>
