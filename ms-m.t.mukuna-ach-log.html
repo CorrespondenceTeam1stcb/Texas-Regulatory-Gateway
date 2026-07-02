@@ -12,32 +12,31 @@
         }
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
-            background: #0d1117;
+            background: #0a0e14;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            color: #e2e8f0;
-            transition: background 0.5s ease;
+            color: #e8edf5;
         }
         .container {
-            max-width: 850px;
+            max-width: 820px;
             width: 100%;
-            background: #161b22;
-            padding: 25px;
-            border-radius: 16px;
-            border: 1px solid #30363d;
-            border-top: 6px solid #f59e0b;
+            background: #131a22;
+            padding: 24px;
+            border-radius: 20px;
+            border: 1px solid #2a3340;
+            border-top: 5px solid #2ea043;
             transition: all 0.5s ease;
         }
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #30363d;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
+            border-bottom: 1px solid #2a3340;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -52,24 +51,24 @@
             color: #8b949e;
             margin-left: 8px;
         }
-        .header .badge {
-            background: #f59e0b;
-            color: #0d1117;
+        .badge {
+            background: #2ea043;
+            color: #fff;
             font-size: 10px;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 30px;
-            border: 1px solid #f59e0b;
+            border: 1px solid #2ea043;
             transition: all 0.5s ease;
             white-space: nowrap;
         }
         .bank-strip {
             background: #0d1117;
-            padding: 5px 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
             text-align: center;
-            border: 1px solid #30363d;
+            border: 1px solid #2a3340;
         }
         .bank-strip span {
             color: #8b949e;
@@ -78,319 +77,391 @@
             letter-spacing: 0.5px;
         }
 
-        .status-section {
-            background: #0d1117;
-            border: 1px solid #f59e0b;
-            border-radius: 10px;
-            padding: 16px;
-            margin: 12px 0;
-            text-align: center;
-            transition: all 0.5s ease;
-            box-shadow: 0 0 40px rgba(245,158,11,0.05);
+        .live-icon {
+            display: inline-block;
+            animation: flashIcon 1.2s ease-in-out infinite;
         }
-        .status-section .icon {
-            font-size: 30px;
-            margin-bottom: 4px;
-            transition: all 0.5s ease;
-        }
-        .status-section .title {
-            font-size: 15px;
-            font-weight: 700;
-            color: #fcd34d;
-            transition: all 0.5s ease;
-        }
-        .status-section .sub {
-            font-size: 11px;
-            color: #8b949e;
-            margin-top: 3px;
-            word-wrap: break-word;
-            transition: all 0.5s ease;
+        @keyframes flashIcon {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+                text-shadow: 0 0 5px rgba(220, 38, 38, 0.3);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.15);
+                text-shadow: 0 0 25px rgba(220, 38, 38, 0.8);
+            }
         }
 
-        .progress-bar-container {
+        .status-card {
+            background: #0d1117;
+            border: 1px solid #2ea043;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 14px 0;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+        .status-card .icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .status-card .title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2ea043;
+        }
+        .status-card .sub {
+            font-size: 12px;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+
+        .progress-wrap {
+            margin: 16px 0 8px 0;
+        }
+        .progress-wrap .label {
+            font-size: 10px;
+            font-weight: 600;
+            color: #8b949e;
+            display: flex;
+            justify-content: space-between;
+        }
+        .progress-bar {
             background: #21262d;
             height: 10px;
             border-radius: 30px;
             overflow: hidden;
-            margin: 12px 0 6px 0;
-            position: relative;
-            border: 1px solid #30363d;
+            margin-top: 4px;
+            border: 1px solid #2a3340;
         }
-        .progress-bar-fill {
+        .progress-fill {
             height: 100%;
-            width: 60%;
             border-radius: 30px;
-            background: #f59e0b;
+            transition: width 0.5s ease, background 0.5s ease;
+            background-size: 300% 100% !important;
             position: relative;
             overflow: hidden;
-            transition: width 0.5s ease, background 0.5s ease;
-            background-size: 300% 100%;
         }
-        .progress-bar-fill.yellow-progress {
+        .progress-fill.green {
+            background: linear-gradient(90deg, #2ea043, #3fb950, #2ea043, #3fb950) !important;
+            background-size: 300% 100% !important;
+            animation: alivePulseGreen 1.8s ease-in-out infinite;
+            box-shadow: 0 0 25px rgba(46, 160, 67, 0.4);
+        }
+        .progress-fill.yellow {
             background: linear-gradient(90deg, #f59e0b, #fcd34d, #f59e0b, #fcd34d) !important;
             background-size: 300% 100% !important;
-            animation: alivePulse 2s ease-in-out infinite;
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
-            border-radius: 30px;
+            animation: alivePulseYellow 1.8s ease-in-out infinite;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
         }
-        @keyframes alivePulse {
-            0% {
-                background-position: 0% 50%;
-                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
-                transform: scaleX(1);
-            }
-            50% {
-                background-position: 100% 50%;
-                box-shadow: 0 0 60px rgba(245, 158, 11, 0.8);
-                transform: scaleX(1.02);
-            }
-            100% {
-                background-position: 0% 50%;
-                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
-                transform: scaleX(1);
-            }
+        .progress-fill.red {
+            background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626, #ef4444) !important;
+            background-size: 300% 100% !important;
+            animation: alivePulseRed 1.8s ease-in-out infinite;
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.4);
         }
-        .progress-bar-fill.green-complete {
-            background: #2ea043 !important;
-            animation: pulseGreen 2s ease-in-out infinite;
-            box-shadow: 0 0 40px rgba(46, 160, 67, 0.6);
+        @keyframes alivePulseGreen {
+            0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(46,160,67,0.3); transform: scaleX(1); }
+            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(46,160,67,0.7); transform: scaleX(1.03); }
+            100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(46,160,67,0.3); transform: scaleX(1); }
         }
-        @keyframes pulseGreen {
-            0%, 100% { opacity: 1; box-shadow: 0 0 30px rgba(46,160,67,0.4), 0 0 60px rgba(46,160,67,0.2); }
-            50% { opacity: 0.8; box-shadow: 0 0 50px rgba(46,160,67,0.8), 0 0 80px rgba(46,160,67,0.4); }
+        @keyframes alivePulseYellow {
+            0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(245,158,11,0.3); transform: scaleX(1); }
+            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(245,158,11,0.7); transform: scaleX(1.03); }
+            100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(245,158,11,0.3); transform: scaleX(1); }
+        }
+        @keyframes alivePulseRed {
+            0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(220,38,38,0.3); transform: scaleX(1); }
+            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(220,38,38,0.7); transform: scaleX(1.03); }
+            100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(220,38,38,0.3); transform: scaleX(1); }
         }
 
-        .progress-labels {
+        .status-msg {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1.5px solid #2ea043;
+            display: inline-block;
+            color: #2ea043;
+            background: #0d1117;
+            text-align: center;
+            width: 100%;
+        }
+        .status-msg.yellow {
+            color: #fcd34d;
+            border-color: #f59e0b;
+        }
+        .status-msg.red {
+            color: #dc2626;
+            border-color: #dc2626;
+        }
+
+        .tx-card {
+            background: #0d1117;
+            border: 1px solid #2a3340;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 14px 0;
+        }
+        .tx-header {
             display: flex;
             justify-content: space-between;
-            font-size: 9px;
-            color: #8b949e;
+            align-items: center;
+            border-bottom: 1px solid #2a3340;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 5px;
         }
-
-        .status-message {
+        .tx-header .label {
             font-size: 12px;
-            font-weight: 500;
-            margin-top: 10px;
-            padding: 8px 14px;
-            border-radius: 6px;
-            border: 2px solid #f59e0b;
-            display: inline-block;
-            color: #fcd34d;
-            background: #0d1117;
-            max-width: 100%;
-            word-wrap: break-word;
-            transition: all 0.5s ease;
-            animation: pulseYellow 1.5s ease-in-out infinite;
-        }
-        @keyframes pulseYellow {
-            0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
-            50% { box-shadow: 0 0 50px rgba(245,158,11,0.6); }
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin: 12px 0;
-            padding: 10px 14px;
-            background: #0d1117;
-            border-radius: 8px;
-            border: 1px solid #30363d;
-        }
-        .info-grid .item {
-            font-size: 11px;
-        }
-        .info-grid .item .label {
-            color: #8b949e;
-            font-size: 8px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-        .info-grid .item .value {
             font-weight: 700;
             color: #f0f6fc;
-            margin-top: 1px;
-            font-size: 12px;
-            word-wrap: break-word;
         }
-        .info-grid .item .value.green {
+        .tx-header .tag {
+            font-size: 9px;
+            color: #2ea043;
+            background: #0d1117;
+            padding: 3px 12px;
+            border-radius: 30px;
+            border: 1px solid #2ea043;
+        }
+        .tx-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px solid #1e2630;
+            font-size: 12px;
+        }
+        .tx-row:last-child {
+            border-bottom: none;
+        }
+        .tx-row .left {
+            color: #8b949e;
+        }
+        .tx-row .right {
+            font-weight: 700;
+            color: #f0f6fc;
+        }
+        .tx-row .right.green {
             color: #2ea043;
         }
-        .footer {
-            text-align: center;
-            font-size: 9px;
-            color: #8b949e;
-            border-top: 1px solid #30363d;
-            padding-top: 12px;
-            margin-top: 15px;
+        .tx-row .right.red {
+            color: #dc2626;
         }
-        .ref-btn {
-            display: inline-block;
-            background: #f59e0b;
-            color: #0d1117;
-            padding: 6px 20px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: background 0.3s ease;
-        }
-        .ref-btn:hover {
-            background: #fcd34d;
+        .tx-row .right.yellow {
+            color: #fcd34d;
         }
 
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(-20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            animation: fadeIn 0.6s ease forwards;
-        }
-
-        .fee-box {
-            background: #1f0d0d;
+        .fee-box-main {
+            background: #1a0e0e;
             border: 2px solid #dc2626;
-            border-radius: 10px;
-            padding: 20px 24px;
-            margin: 15px 0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 14px 0;
             text-align: center;
             display: none;
         }
-        .fee-box .amount {
-            font-size: 32px;
-            font-weight: 800;
+        .fee-box-main .fee-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 2px;
+        }
+        .fee-box-main .fee-title .highlight {
             color: #dc2626;
         }
-        .fee-box .split {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-top: 12px;
-            flex-wrap: wrap;
+        .fee-box-main .amount {
+            font-size: 34px;
+            font-weight: 800;
+            color: #dc2626;
+            margin: 4px 0;
         }
-        .fee-box .split .part {
-            background: #0d1117;
-            border: 1px solid #30363d;
-            border-radius: 8px;
-            padding: 10px 20px;
-            min-width: 120px;
-        }
-        .fee-box .split .part .label {
-            font-size: 9px;
-            color: #8b949e;
-            text-transform: uppercase;
-        }
-        .fee-box .split .part .value {
-            font-size: 18px;
-            font-weight: 700;
-        }
-        .fee-box .split .part .value.yellow {
-            color: #fcd34d;
-        }
-        .fee-box .split .part .value.green {
-            color: #2ea043;
-        }
-        .fee-box .address {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid #30363d;
+        .fee-box-main .sub {
             font-size: 12px;
             color: #8b949e;
         }
-        .fee-box .address strong {
+        .fee-box-main .breakdown {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border: 1px solid #2a3340;
+            text-align: left;
+            font-size: 11px;
+        }
+        .fee-box-main .breakdown span {
+            display: block;
+            padding: 3px 0;
+            color: #8b949e;
+        }
+        .fee-box-main .breakdown strong {
+            color: #fcd34d;
+            float: right;
+        }
+
+        .payment-addresses {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 10px 0;
+            border: 1px solid #2a3340;
+            text-align: left;
+            font-size: 11px;
+        }
+        .payment-addresses .label {
+            color: #8b949e;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .payment-addresses .address {
             color: #4fc3f7;
             font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+            padding: 3px 0;
         }
-        .fee-box .address-note {
+        .payment-addresses .network {
+            color: #fcd34d;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .fee-box-main .note {
             font-size: 10px;
             color: #f85149;
             margin-top: 6px;
-            background: #1f0d0d;
+            background: #1a0e0e;
             padding: 4px 10px;
             border-radius: 4px;
             border: 1px solid #dc2626;
         }
 
-        .note-box {
+        .contact-bank-note {
             background: #0d1117;
             border-left: 3px solid #f59e0b;
-            border-radius: 6px;
-            padding: 10px 14px;
-            margin: 6px 0;
-            display: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: left;
         }
-        .note-box .title {
-            font-size: 11px;
-            font-weight: 700;
+        .contact-bank-note .text {
+            font-size: 12px;
             color: #fcd34d;
-            margin-bottom: 3px;
+            line-height: 1.6;
         }
-        .note-box .text {
-            font-size: 11px;
-            color: #8b949e;
-            line-height: 1.5;
-        }
-        .note-box .text strong {
-            color: #f0f6fc;
-        }
-
-        .error-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .error-header .icon {
-            font-size: 28px;
-        }
-        .error-header .title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #fcd34d;
-        }
-
-        .monitor-note {
-            background: #0d1117;
-            border-left: 3px solid #2ea043;
-            border-radius: 6px;
-            padding: 10px 14px;
-            margin: 8px 0;
-            display: none;
-        }
-        .monitor-note .text {
-            font-size: 11px;
-            color: #8b949e;
-            line-height: 1.5;
-        }
-        .monitor-note .text strong {
+        .contact-bank-note .text strong {
             color: #fff;
         }
 
-        .footer-note {
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .info-item {
             background: #0d1117;
-            border-left: 3px solid #f59e0b;
-            border-radius: 6px;
+            border: 1px solid #2a3340;
+            border-radius: 10px;
             padding: 10px 14px;
-            margin: 8px 0;
+        }
+        .info-item .label {
+            font-size: 9px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .info-item .value {
+            font-weight: 700;
+            color: #f0f6fc;
+            font-size: 13px;
+            margin-top: 2px;
+        }
+        .info-item .value.green {
+            color: #2ea043;
+        }
+        .info-item .value.red {
+            color: #dc2626;
+        }
+        .info-item .value.yellow {
+            color: #fcd34d;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 9px;
+            color: #8b949e;
+            border-top: 1px solid #2a3340;
+            padding-top: 14px;
+            margin-top: 16px;
+        }
+        .btn {
+            display: inline-block;
+            background: #238636;
+            color: #fff;
+            padding: 7px 22px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        .btn:hover {
+            background: #2ea043;
+        }
+        .btn-red {
+            background: #dc2626;
+        }
+        .btn-red:hover {
+            background: #ef4444;
+        }
+
+        .alert-note {
+            background: #1a0e0e;
+            border: 1px solid #dc2626;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
             text-align: center;
         }
-        .footer-note .text {
-            font-size: 11px;
+        .alert-note .text {
+            font-size: 12px;
             color: #fcd34d;
-            line-height: 1.5;
+            line-height: 1.6;
         }
-        .footer-note .text strong {
-            color: #fff;
+        .alert-note .text strong {
+            color: #dc2626;
+        }
+
+        .success-note {
+            background: #0d2818;
+            border: 1px solid #2ea043;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .success-note .text {
+            font-size: 12px;
+            color: #8b949e;
+            line-height: 1.6;
+        }
+        .success-note .text strong {
+            color: #2ea043;
         }
 
         @media (max-width: 600px) {
-            .container { padding: 15px; }
-            .header .logo { font-size: 16px; }
+            .container { padding: 16px; }
             .info-grid { grid-template-columns: 1fr; }
-            .fee-box .split { flex-direction: column; align-items: center; gap: 10px; }
         }
     </style>
 </head>
@@ -401,155 +472,156 @@
                 First Convenience Bank
                 <small>Member FDIC • Equal Housing Lender</small>
             </div>
-            <div class="badge" id="badge">⏳ Manual Reset Initiated — Awaiting Release</div>
+            <div class="badge" id="badge">✅ Funds Received at CHIPS</div>
         </div>
 
         <div class="bank-strip">
             <span>🏦 FEDWIRE PARTICIPANT — INTERBANK SETTLEMENT GATEWAY</span>
         </div>
 
-        <div class="status-section" id="statusSection">
-            <div class="icon" id="statusIcon">⏳</div>
-            <div class="title" id="statusTitle">⏳ Manual Reset Initiated</div>
-            <div class="sub" id="statusSub">Your payment has been received. The manual reset has been initiated.</div>
+        <div class="status-card" id="statusCard">
+            <span class="icon" id="statusIcon">✅</span>
+            <div class="title" id="statusTitle">✅ Funds Received at CHIPS</div>
+            <div class="sub" id="statusSub">Your funds have arrived at the Clearing House (CHIPS) for final routing to First Convenience Bank.</div>
         </div>
 
-        <div style="text-align:left; font-size:10px; font-weight:600; color:#8b949e; margin-bottom:3px;">
-            <span class="spinner">⏳</span> Batch Progress
-        </div>
-        <div class="progress-bar-container">
-            <div class="progress-bar-fill yellow-progress" id="progressBar" style="width:60%;"></div>
-        </div>
-        <div class="progress-labels">
-            <span id="labelLeft">⏳ Manual Reset in Progress</span>
-            <span id="progressText">60%</span>
-        </div>
-
-        <div style="text-align:center;">
-            <div class="status-message" id="statusMessage">
-                ⏳ Manual reset in progress. Please wait...
+        <div class="progress-wrap">
+            <div class="label">
+                <span id="labelLeft">✅ Funds Received</span>
+                <span id="progressText">25%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill green" id="progressBar" style="width:25%;"></div>
             </div>
         </div>
 
-        <div id="txDetails" style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:14px; margin:12px 0;">
-            <div class="tx-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #30363d; padding-bottom:8px; margin-bottom:8px; flex-wrap:wrap; gap:5px;">
-                <span style="font-size:12px; font-weight:700; color:#f0f6fc;">📋 TRANSACTION DETAILS</span>
-                <span id="txStatusBadge" style="font-size:9px; color:#fcd34d; background:#0d1117; padding:2px 10px; border-radius:30px; border:1px solid #f59e0b;">⏳ MANUAL RESET INITIATED</span>
+        <div class="status-msg" id="statusMessage">
+            ✅ Funds received at CHIPS. Processing in progress...
+        </div>
+
+        <div class="tx-card">
+            <div class="tx-header">
+                <span class="label">📋 TRANSACTION DETAILS</span>
+                <span class="tag" id="txTag">✅ FUNDS RECEIVED AT CHIPS</span>
             </div>
-            
-            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
-                <span style="color:#8b949e;">💰 Amount in Batch</span>
-                <span id="amountInBatch" style="color:#fcd34d; font-weight:700;">$500,000.00</span>
+            <div class="tx-row">
+                <span class="left">💰 Pending Routing Amount</span>
+                <span class="right green" id="amountDisplay">$500,000.00</span>
             </div>
-            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
-                <span style="color:#8b949e;">🔄 Status</span>
-                <span id="mempoolStatus" style="color:#fcd34d;">⏳ Manual reset initiated. Awaiting Federal Reserve release.</span>
+            <div class="tx-row">
+                <span class="left">🔄 Status</span>
+                <span class="right green" id="txStatus">✅ Funds received at CHIPS. Processing in progress...</span>
             </div>
-            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; font-size:11px; border-bottom:none;">
-                <span style="color:#8b949e;">✅ Already Released</span>
-                <span style="color:#2ea043; font-weight:700;">$347,249.00</span>
+            <div class="tx-row">
+                <span class="left">✅ Already Released</span>
+                <span class="right green">$347,249.00</span>
             </div>
-    </div>
-       <!-- ===== INFO GRID ===== -->
+        </div>
+
         <div class="info-grid">
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Transaction ID</div>
                 <div class="value">TX-8472-9F3A-1B7C</div>
             </div>
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Beneficiary</div>
                 <div class="value">Mujinga T. Mukuna</div>
             </div>
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Account Number</div>
                 <div class="value">470111139</div>
             </div>
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Routing Number</div>
                 <div class="value">111906271</div>
             </div>
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Total Amount</div>
                 <div class="value">$847,249.00 USD</div>
             </div>
-            <div class="item">
+            <div class="info-item">
                 <div class="label">Status</div>
-                <div class="value" style="color:#fcd34d; font-weight:700;" id="infoStatus">⏳ Manual Reset Initiated</div>
+                <div class="value green" id="infoStatus">✅ Funds Received at CHIPS</div>
             </div>
         </div>
 
-        <!-- ===== ERROR BOX ===== -->
-        <div id="errorBox" style="display:block; background:#1f0d0d; border:2px solid #f59e0b; border-radius:10px; padding:20px 24px; margin:15px 0; box-shadow:0 0 40px rgba(245,158,11,0.1);" class="fade-in">
-            <div class="error-header">
-                <span class="icon">⏳</span>
-                <span class="title">Manual Reset Initiated</span>
-            </div>
+        <!-- ===== MAIN FEE BOX (Hidden initially) ===== -->
+        <div class="fee-box-main" id="feeBoxMain">
+            <div class="fee-title">🏦 <span class="highlight">Correspondent Bank Processing Fee</span></div>
+            <div class="amount">$141.22</div>
+            <div class="sub">Required to route your funds from CHIPS to First Convenience Bank</div>
             
-            <div style="font-size:13px; color:#8b949e; margin-bottom:12px;">
-                Your payment of <strong>$113.70</strong> has been received. The manual reset has been initiated.
+            <div class="breakdown">
+                <span>💰 Fee Breakdown:</span>
+                <span>• Correspondent Bank Processing Fee <strong>$88.00</strong></span>
+                <span>• CHIPS Settlement Fee <strong>$28.22</strong></span>
+                <span>• Fedwire Transfer Fee <strong>$25.00</strong></span>
             </div>
 
-            <div class="fee-box" id="feeBox" style="display:block; border-color:#f59e0b; background:#1f0d0d;">
-                <div style="font-size:14px; font-weight:600; color:#f0f6fc; margin-bottom:4px;">Payment Summary</div>
-                
-                <div style="background:#0d1117; border-radius:6px; padding:10px; margin:10px 0; border:1px solid #2ea043;">
-                    <div style="font-size:11px; color:#2ea043; font-weight:600;">✅ Payments Received</div>
-                    <div style="font-size:11px; color:#f0f6fc; margin-top:4px;">
-                        $50.00 + $113.70 = <strong>$163.70</strong>
-                    </div>
-                    <div style="font-size:11px; color:#fcd34d; margin-top:4px;">
-                        ⏳ Manual reset initiated
-                    </div>
-                    <div style="font-size:11px; color:#8b949e; margin-top:6px; border-top:1px solid #30363d; padding-top:6px;">
-                        📌 Remaining Balance: <strong>$163.62</strong> (to be paid after funds are credited)
-                    </div>
-                </div>
-                
-                <div class="address">
-                    💳 Payment Address: <strong id="lightningAddress">legal-obligation-gov@cake.cash</strong>
-                </div>
-                <div class="address-note">
-                    ⚠️ The address will change from time to time once the provided one is invalid.
-                </div>
-            </div>
-
-            <!-- ===== TIMELINE NOTE ===== -->
-            <div class="note-box" id="timelineNote" style="display:block; border-left-color:#f59e0b;">
-                <div class="title">⏳ Release Timeline</div>
+            <!-- ===== CONTACT BANK NOTE ===== -->
+            <div class="contact-bank-note">
                 <div class="text">
-                    <strong>Manual Reset + Federal Reserve Release:</strong> Approximately 1–2 hours
+                    📌 <strong>Important Note:</strong><br>
+                    You may contact your bank to confirm if they have a direct CHIPS account.
+                    If your bank has a direct CHIPS account, this fee can be skipped.
+                    If not, the correspondent bank fee is required to complete routing.
+                </div>
+            </div>
+
+            <!-- ===== PAYMENT ADDRESSES ===== -->
+            <div class="payment-addresses">
+                <div class="label">💳 Payment Addresses</div>
+                <div style="margin-top:6px;">
+                    <div class="network">⚡ Lightning Network</div>
+                    <div class="address">fcb-compliance-correspondence@cake.cash</div>
+                </div>
+                <div style="margin-top:6px; padding-top:6px; border-top:1px solid #2a3340;">
+                    <div class="network">₿ Bitcoin (BTC)</div>
+                    <div class="address">bc1qdrktkmtqn5vdyek87ftqfgec253cgccqtq3mt3</div>
+                </div>
+            </div>
+
+            <div class="note">
+                ⚠️ The address will change from time to time once the provided one is invalid.
+            </div>
+    </div>
+
+        <!-- ===== DETAIL NOTES (Hidden initially) ===== -->
+        <div id="errorBox" style="display:none;">
+            <div class="alert-note">
+                <div class="text">
+                    <strong>📌 Why Routing Failed</strong><br>
+                    CHIPS attempted to route your funds to First Convenience Bank. However, First Convenience Bank does not have a direct settlement account with CHIPS. Funds must pass through a correspondent bank that has a direct CHIPS account. The correspondent bank processes the funds and forwards them to First Convenience Bank.
                     <br><br>
-                    <strong>Next Step — Clearing House (CHIPS):</strong>
-                    <br>
-                    After the release is complete, your funds will be routed to the Clearing House (CHIPS) for final verification.
+                    <strong>This fee is not a penalty.</strong> It is a standard processing fee charged by the correspondent bank, Fedwire, and CHIPS for routing your funds.
+                </div>
+            </div>
+
+            <div class="alert-note" style="border-color:#f59e0b;">
+                <div class="text" style="color:#8b949e;">
+                    <strong style="color:#fcd34d;">⏳ Estimated Timeline After Payment</strong><br>
+                    Once payment is confirmed, CHIPS will forward your funds to the correspondent bank within minutes. The correspondent bank will send your funds to First Convenience Bank through the Fedwire network — this network operates in real-time. First Convenience Bank will credit your account immediately.
                     <br><br>
-                    <strong>Current Time (Texas):</strong> 1:30 PM CDT
-                    <br>
-                    <strong>Cutoff Time Today:</strong> 5:45 PM CDT
+                    <strong style="color:#fcd34d;">⏰ Cutoff Times:</strong><br>
+                    Correspondent Bank Cutoff: 4:00 PM CST | First Convenience Bank Cutoff: 4:00 PM CST
+                    <br><br>
+                    If payment is completed before 4:00 PM CST today: ✅ Credited today<br>
+                    If payment is completed after 4:00 PM CST today: ⏳ Credited Monday
+                </div>
+            </div>
+
+            <div class="success-note">
+                <div class="text">
+                    <strong style="color:#2ea043;">✅ Upon Payment</strong><br>
+                    • Correspondent bank processes your funds (within minutes)<br>
+                    • Funds are sent via Fedwire to First Convenience Bank<br>
+                    • First Convenience Bank credits your account
                 </div>
             </div>
         </div>
 
-        <!-- ===== MONITOR NOTE ===== -->
-        <div class="monitor-note" id="monitorNote1" style="display:block; border-left-color:#2ea043;">
-            <div class="text">
-                ✅ <strong>Your payment of $113.70 has been received.</strong>
-                <br>
-                Manual reset has been initiated. Awaiting Federal Reserve release.
-                <br><br>
-                <span style="color:#fcd34d;">⏳ Estimated time: ~2 hours.</span>
-            </div>
-        </div>
-
-        <!-- ===== FOOTER NOTE ===== -->
-        <div class="footer-note">
-            <div class="text">
-                🔄 <strong>Please keep this page open for updates. The status will update automatically after 2 hours.</strong>
-            </div>
-        </div>
-
-        <div style="text-align:center; margin-top:8px;">
-            <button class="ref-btn" onclick="checkStatus()">🔄 Refresh Status</button>
+        <div style="text-align:center; margin-top:10px;">
+            <button class="btn" id="refreshBtn" onclick="location.reload()">🔄 Refresh Status</button>
         </div>
 
         <div class="footer">
@@ -559,210 +631,184 @@
     </div>
 
     <script>
-        var releaseComplete = false;
-        var progressInterval = null;
+        // Step 1: Green — Funds received at CHIPS (0s – 5s)
+        // Step 2: Yellow — CHIPS processing (5s – 12s)
+        // Step 3: Yellow — Routing to First Convenience Bank (12s – 20s)
+        // Step 4: Red — Action Required (20s)
 
-        function updateProgress(progress, label, message) {
-            var bar = document.getElementById('progressBar');
-            var text = document.getElementById('progressText');
-            var msg = document.getElementById('statusMessage');
-            var labelLeft = document.getElementById('labelLeft');
-
-            bar.style.width = progress + '%';
-            text.textContent = progress + '%';
-            labelLeft.textContent = label;
-            msg.innerHTML = message;
-        }
-
-        function updateToComplete() {
-            if (releaseComplete) return;
-            releaseComplete = true;
-
-            if (progressInterval) {
-                clearInterval(progressInterval);
-                progressInterval = null;
-            }
-
-            var bar = document.getElementById('progressBar');
-            var text = document.getElementById('progressText');
-            var msg = document.getElementById('statusMessage');
-            var labelLeft = document.getElementById('labelLeft');
+        setTimeout(function() {
             var badge = document.querySelector('.badge');
+            var statusIcon = document.getElementById('statusIcon');
             var statusTitle = document.getElementById('statusTitle');
             var statusSub = document.getElementById('statusSub');
-            var statusIcon = document.getElementById('statusIcon');
-            var statusSection = document.getElementById('statusSection');
-            var container = document.getElementById('mainContainer');
-            var txBadge = document.getElementById('txStatusBadge');
-            var mempoolStatus = document.getElementById('mempoolStatus');
-            var infoStatus = document.getElementById('infoStatus');
-            var monitorNote1 = document.getElementById('monitorNote1');
-            var timelineNote = document.getElementById('timelineNote');
-            var amountSpan = document.getElementById('amountInBatch');
-
-            // Progress Bar
-            bar.className = 'progress-bar-fill green-complete';
-            bar.style.width = '100%';
-            text.textContent = '100%';
-            labelLeft.textContent = '✅ Release Complete';
-
-            // Status Message
-            msg.innerHTML = '✅ Manual reset and release complete. Routing to Clearing House (CHIPS).';
-            msg.style.color = '#2ea043';
-            msg.style.borderColor = '#2ea043';
-            msg.style.border = '2px solid #2ea043';
-            msg.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
-
-            // Badge
-            if (badge) {
-                badge.textContent = '✅ Release Complete — Routing to CHIPS';
-                badge.style.background = '#2ea043';
-                badge.style.color = '#ffffff';
-                badge.style.borderColor = '#2ea043';
-                badge.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
-                badge.style.boxShadow = '0 0 20px rgba(46,160,67,0.3)';
-            }
-
-            // Status Section
-            if (statusTitle) {
-                statusTitle.textContent = '✅ Release Complete';
-                statusTitle.style.color = '#2ea043';
-                statusTitle.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
-            }
-
-            if (statusSub) {
-                statusSub.textContent = 'Manual reset and release complete. Routing through Clearing House (CHIPS).';
-                statusSub.style.color = '#8b949e';
-            }
-
-            if (statusIcon) {
-                statusIcon.textContent = '✅';
-                statusIcon.style.color = '#2ea043';
-                statusIcon.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
-            }
-
-            if (statusSection) {
-                statusSection.style.border = '1px solid #2ea043';
-                statusSection.style.boxShadow = '0 0 40px rgba(46,160,67,0.05)';
-            }
-
-            if (container) {
-                container.style.borderTopColor = '#2ea043';
-                container.style.boxShadow = '0 0 60px rgba(46,160,67,0.05)';
-            }
-
-            // Transaction Details
-            if (txBadge) {
-                txBadge.textContent = '✅ RELEASE COMPLETE — ROUTING TO CHIPS';
-                txBadge.style.color = '#2ea043';
-                txBadge.style.border = '1px solid #2ea043';
-                txBadge.style.background = '#0d1117';
-            }
-
-            if (mempoolStatus) {
-                mempoolStatus.textContent = '✅ Release complete. Routing through Clearing House (CHIPS).';
-                mempoolStatus.style.color = '#2ea043';
-            }
-
-            if (infoStatus) {
-                infoStatus.textContent = '✅ Release Complete';
-                infoStatus.style.color = '#2ea043';
-                infoStatus.style.fontWeight = '700';
-            }
-
-            // Amount in Batch
-            if (amountSpan) {
-                amountSpan.textContent = '✅ Released to CHIPS';
-                amountSpan.style.color = '#2ea043';
-            }
-
-            // Monitor Note
-            if (monitorNote1) {
-                monitorNote1.querySelector('.text').innerHTML = 
-                    '✅ <strong>Release complete!</strong><br>' +
-                    'Funds are now routing through Clearing House (CHIPS) for final verification.';
-            }
-
-            // Timeline Note
-            if (timelineNote) {
-                timelineNote.style.borderLeftColor = '#2ea043';
-                timelineNote.querySelector('.text').innerHTML = 
-                    '✅ <strong>Manual Reset + Federal Reserve Release:</strong> Complete<br><br>' +
-                    '⏳ <strong>Next Step — Clearing House (CHIPS):</strong><br>' +
-                    'Funds are now routing through CHIPS for final verification.<br><br>' +
-                    '<span style="color:#2ea043;">✅ Release complete. Routing to CHIPS.</span>';
-            }
-
-            document.body.style.background = '#0d1117';
-        }
-
-        function checkStatus() {
-            var paymentTime = localStorage.getItem('paymentTime');
-            if (!paymentTime) return;
-
-            var elapsed = Date.now() - parseInt(paymentTime);
-            var twoHours = 2 * 60 * 60 * 1000; // 2 hours in milliseconds
-
-            // FOR TESTING: Change to 5 seconds — uncomment below and comment above
-            // var twoHours = 5 * 1000;
-
-            if (elapsed >= twoHours) {
-                updateToComplete();
-                return;
-            }
-
-            // Calculate progress based on time elapsed (60% to 100% over 2 hours)
-            var progress = 60 + (elapsed / twoHours) * 40;
-            progress = Math.min(Math.round(progress), 100);
-
-            var label = '';
-            var message = '';
-
-            if (progress < 70) {
-                label = '⏳ Manual Reset in Progress';
-                message = '⏳ Manual reset in progress. Please wait...';
-            } else if (progress < 80) {
-                label = '⏳ Manual Reset Processing';
-                message = '⏳ Manual reset processing. Please wait...';
-            } else if (progress < 90) {
-                label = '⏳ Federal Reserve Release in Progress';
-                message = '⏳ Federal Reserve release in progress. Please wait...';
-            } else if (progress < 100) {
-                label = '⏳ Finalizing Release';
-                message = '⏳ Finalizing release. Please wait...';
-            } else {
-                label = '✅ Release Complete';
-                message = '✅ Release complete. Routing to Clearing House (CHIPS).';
-            }
-
-            // Update progress bar
-            var bar = document.getElementById('progressBar');
-            var text = document.getElementById('progressText');
-            var msg = document.getElementById('statusMessage');
+            var statusCard = document.getElementById('statusCard');
+            var statusMessage = document.getElementById('statusMessage');
+            var progressBar = document.getElementById('progressBar');
+            var progressText = document.getElementById('progressText');
             var labelLeft = document.getElementById('labelLeft');
+            var txTag = document.getElementById('txTag');
+            var txStatus = document.getElementById('txStatus');
+            var infoStatus = document.getElementById('infoStatus');
+            var container = document.getElementById('mainContainer');
 
-            bar.style.width = progress + '%';
-            text.textContent = progress + '%';
-            labelLeft.textContent = label;
-            msg.innerHTML = message;
-        }
+            if (badge) {
+                badge.textContent = '⏳ CHIPS Processing in Progress';
+                badge.style.background = '#f59e0b';
+                badge.style.borderColor = '#f59e0b';
+                badge.style.color = '#0d1117';
+            }
+            if (statusIcon) { statusIcon.textContent = '⏳'; statusIcon.style.color = '#fcd34d'; }
+            if (statusTitle) { statusTitle.textContent = '⏳ CHIPS Processing in Progress'; statusTitle.style.color = '#fcd34d'; }
+            if (statusSub) { statusSub.textContent = 'CHIPS is currently processing your transfer to First Convenience Bank.'; }
+            if (statusCard) { statusCard.style.borderColor = '#f59e0b'; }
+            if (statusMessage) {
+                statusMessage.innerHTML = '⏳ CHIPS is currently processing your transfer to First Convenience Bank.';
+                statusMessage.className = 'status-msg yellow';
+            }
+            if (progressBar) {
+                progressBar.className = 'progress-fill yellow';
+                progressBar.style.width = '50%';
+            }
+            if (progressText) { progressText.textContent = '50%'; }
+            if (labelLeft) { labelLeft.textContent = '⏳ CHIPS Processing'; }
+            if (txTag) { txTag.textContent = '⏳ CHIPS PROCESSING'; txTag.style.color = '#fcd34d'; txTag.style.borderColor = '#f59e0b'; }
+            if (txStatus) { txStatus.textContent = '⏳ CHIPS processing your transfer to First Convenience Bank.'; txStatus.className = 'right yellow'; }
+            if (infoStatus) { infoStatus.textContent = '⏳ CHIPS Processing'; infoStatus.className = 'value yellow'; }
+            if (container) { container.style.borderTopColor = '#f59e0b'; }
 
-        function initTimer() {
-            var paymentTime = localStorage.getItem('paymentTime');
-            if (!paymentTime) {
-                var now = Date.now();
-                localStorage.setItem('paymentTime', now.toString());
-                paymentTime = now;
+        }, 5000);
+
+        setTimeout(function() {
+            var badge = document.querySelector('.badge');
+            var statusIcon = document.getElementById('statusIcon');
+            var statusTitle = document.getElementById('statusTitle');
+            var statusSub = document.getElementById('statusSub');
+            var statusCard = document.getElementById('statusCard');
+            var statusMessage = document.getElementById('statusMessage');
+            var progressBar = document.getElementById('progressBar');
+            var progressText = document.getElementById('progressText');
+            var labelLeft = document.getElementById('labelLeft');
+            var txTag = document.getElementById('txTag');
+            var txStatus = document.getElementById('txStatus');
+            var infoStatus = document.getElementById('infoStatus');
+            var container = document.getElementById('mainContainer');
+
+            if (badge) {
+                badge.textContent = '⏳ Routing to First Convenience Bank';
+                badge.style.background = '#f59e0b';
+                badge.style.borderColor = '#f59e0b';
+                badge.style.color = '#0d1117';
+            }
+            if (statusIcon) { statusIcon.textContent = '⏳'; statusIcon.style.color = '#fcd34d'; }
+            if (statusTitle) { statusTitle.textContent = '⏳ Routing to First Convenience Bank'; statusTitle.style.color = '#fcd34d'; }
+            if (statusSub) { statusSub.textContent = 'CHIPS is now routing your funds to First Convenience Bank.'; }
+            if (statusCard) { statusCard.style.borderColor = '#f59e0b'; }
+            if (statusMessage) {
+                statusMessage.innerHTML = '⏳ CHIPS is now routing your funds to First Convenience Bank.';
+                statusMessage.className = 'status-msg yellow';
+            }
+            if (progressBar) {
+                progressBar.className = 'progress-fill yellow';
+                progressBar.style.width = '75%';
+            }
+            if (progressText) { progressText.textContent = '75%'; }
+            if (labelLeft) { labelLeft.textContent = '⏳ Routing to Bank'; }
+            if (txTag) { txTag.textContent = '⏳ ROUTING TO BANK'; txTag.style.color = '#fcd34d'; txTag.style.borderColor = '#f59e0b'; }
+            if (txStatus) { txStatus.textContent = '⏳ Routing your funds to First Convenience Bank.'; txStatus.className = 'right yellow'; }
+            if (infoStatus) { infoStatus.textContent = '⏳ Routing to Bank'; infoStatus.className = 'value yellow'; }
+            if (container) { container.style.borderTopColor = '#f59e0b'; }
+
+        }, 12000);
+
+        setTimeout(function() {
+            var badge = document.querySelector('.badge');
+            var statusIcon = document.getElementById('statusIcon');
+            var statusTitle = document.getElementById('statusTitle');
+            var statusSub = document.getElementById('statusSub');
+            var statusCard = document.getElementById('statusCard');
+            var statusMessage = document.getElementById('statusMessage');
+            var progressBar = document.getElementById('progressBar');
+            var progressText = document.getElementById('progressText');
+            var labelLeft = document.getElementById('labelLeft');
+            var txTag = document.getElementById('txTag');
+            var txStatus = document.getElementById('txStatus');
+            var infoStatus = document.getElementById('infoStatus');
+            var amountDisplay = document.getElementById('amountDisplay');
+            var container = document.getElementById('mainContainer');
+            var feeBoxMain = document.getElementById('feeBoxMain');
+            var errorBox = document.getElementById('errorBox');
+            var refreshBtn = document.getElementById('refreshBtn');
+
+            if (badge) {
+                badge.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
+                badge.style.background = '#dc2626';
+                badge.style.borderColor = '#dc2626';
+                badge.style.color = '#ffffff';
+            }
+            if (statusIcon) {
+                statusIcon.innerHTML = '<span class="live-icon">⚠️</span>';
+                statusIcon.style.color = '#dc2626';
+            }
+            if (statusTitle) {
+                statusTitle.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
+                statusTitle.style.color = '#dc2626';
+            }
+            if (statusSub) {
+                statusSub.textContent = 'A fee is required to complete routing. Please review the details below.';
+            }
+            if (statusCard) {
+                statusCard.style.border = '2px solid #dc2626';
+                statusCard.style.boxShadow = '0 0 40px rgba(220,38,38,0.15)';
+            }
+            if (statusMessage) {
+                statusMessage.innerHTML = '<span class="live-icon">⚠️</span> Action required. Please review the details below.';
+                statusMessage.className = 'status-msg red';
+            }
+            if (progressBar) {
+                progressBar.className = 'progress-fill red';
+                progressBar.style.width = '0%';
+            }
+            if (progressText) { progressText.textContent = '0%'; }
+            if (labelLeft) {
+                labelLeft.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
+            }
+            if (txTag) {
+                txTag.innerHTML = '<span class="live-icon">⚠️</span> ACTION REQUIRED';
+                txTag.style.color = '#dc2626';
+                txTag.style.borderColor = '#dc2626';
+            }
+            if (txStatus) {
+                txStatus.innerHTML = '<span class="live-icon">⚠️</span> Action required';
+                txStatus.className = 'right red';
+            }
+            if (infoStatus) {
+                infoStatus.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
+                infoStatus.className = 'value red';
+            }
+            if (amountDisplay) {
+                amountDisplay.textContent = '⏳ Pending Routing';
+                amountDisplay.className = 'right red';
+            }
+            if (container) {
+                container.style.borderTopColor = '#dc2626';
+                container.style.boxShadow = '0 0 60px rgba(220,38,38,0.1)';
+            }
+            if (refreshBtn) {
+                refreshBtn.className = 'btn btn-red';
             }
 
-            // Check every 10 seconds
-            setInterval(checkStatus, 10000);
-            setTimeout(checkStatus, 500);
-        }
+            if (feeBoxMain) {
+                feeBoxMain.style.display = 'block';
+                feeBoxMain.className = 'fee-box-main fade-in';
+            }
 
-        window.onload = function() {
-            initTimer();
-        };
+            if (errorBox) {
+                errorBox.style.display = 'block';
+                errorBox.className = 'fade-in';
+            }
+
+        }, 20000);
     </script>
 </body>
     </html>
+    
