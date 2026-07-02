@@ -1,303 +1,736 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Texas Secretary of State | Document Registration Portal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Convenience Bank — Batch Processing</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Public Sans', sans-serif;
-            background: #f1f5f9;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        
-        .state-header {
-            background: #0a1f2e;
-            border-bottom: 6px solid #b8860b;
-            padding: 2rem 0;
-        }
-        
-        .official-seal {
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0d1117;
+            padding: 20px;
             display: flex;
-            align-items: center;
             justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
+            align-items: center;
+            min-height: 100vh;
+            color: #e2e8f0;
+            transition: background 0.5s ease;
         }
-        
-        .document-card {
-            background: white;
-            border: 1px solid #cbd5e1;
-            border-top: 6px solid #b8860b;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
-            margin-bottom: 1.5rem;
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: #161b22;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #30363d;
+            border-top: 6px solid #f59e0b;
+            transition: all 0.5s ease;
         }
-        
-        .fee-breakdown {
-            background: #f8fafc;
-            border-left: 4px solid #b8860b;
-            padding: 1rem;
-            margin: 1rem 0;
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
-        
-        .certification-stamp {
-            border: 2px solid #b8860b;
-            background: #fffbeb;
-            padding: 1.5rem;
-            text-align: center;
-            margin: 1.5rem 0;
+        .header .logo {
+            font-size: 18px;
+            font-weight: 800;
+            color: #f0f6fc;
         }
-        
-        .final-notice {
-            background: #dcfce7;
-            border-left: 6px solid #15803d;
-            padding: 1rem;
-            margin: 1.5rem 0;
+        .header .logo small {
+            font-weight: 400;
+            font-size: 10px;
+            color: #8b949e;
+            margin-left: 8px;
         }
-        
-        .transfer-status {
-            background: #fef2f2;
-            border-left: 6px solid #dc2626;
-            padding: 1.25rem;
-            margin: 1.5rem 0;
-            border-radius: 0 8px 8px 0;
-        }
-        
-        .transfer-detail {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 1rem;
-            margin: 1rem 0;
-            font-family: 'Roboto Mono', monospace;
-        }
-        
-        .progress-bar-container {
-            background: #e2e8f0;
-            border-radius: 8px;
-            height: 12px;
-            overflow: hidden;
-            margin: 1rem 0;
-        }
-        
-        .progress-fill {
-            width: 78%;
-            height: 100%;
-            background: #dc2626;
-            border-radius: 8px;
-            position: relative;
-        }
-        
-        .btn-pay {
-            background: #b8860b;
-            transition: all 0.2s;
-        }
-        .btn-pay:hover {
-            background: #9a7209;
-            transform: translateY(-1px);
-        }
-        
-        .status-badge {
-            display: inline-block;
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 0.25rem 0.75rem;
-            border-radius: 2rem;
-            font-size: 0.7rem;
+        .header .badge {
+            background: #f59e0b;
+            color: #0d1117;
+            font-size: 10px;
             font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid #f59e0b;
+            transition: all 0.5s ease;
+            white-space: nowrap;
+        }
+        .bank-strip {
+            background: #0d1117;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-align: center;
+            border: 1px solid #30363d;
+        }
+        .bank-strip span {
+            color: #8b949e;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .status-section {
+            background: #0d1117;
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 12px 0;
+            text-align: center;
+            transition: all 0.5s ease;
+            box-shadow: 0 0 40px rgba(245,158,11,0.05);
+        }
+        .status-section .icon {
+            font-size: 30px;
+            margin-bottom: 4px;
+            transition: all 0.5s ease;
+        }
+        .status-section .title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fcd34d;
+            transition: all 0.5s ease;
+        }
+        .status-section .sub {
+            font-size: 11px;
+            color: #8b949e;
+            margin-top: 3px;
+            word-wrap: break-word;
+            transition: all 0.5s ease;
+        }
+
+        .progress-bar-container {
+            background: #21262d;
+            height: 10px;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 12px 0 6px 0;
+            position: relative;
+            border: 1px solid #30363d;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 60%;
+            border-radius: 30px;
+            background: #f59e0b;
+            position: relative;
+            overflow: hidden;
+            transition: width 0.3s ease, background 0.5s ease;
+            background-size: 300% 100%;
+        }
+        .progress-bar-fill.yellow-progress {
+            background: linear-gradient(90deg, #f59e0b, #fcd34d, #f59e0b, #fcd34d) !important;
+            background-size: 300% 100% !important;
+            animation: alivePulse 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+            border-radius: 30px;
+        }
+        @keyframes alivePulse {
+            0% {
+                background-position: 0% 50%;
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+                transform: scaleX(1);
+            }
+            50% {
+                background-position: 100% 50%;
+                box-shadow: 0 0 60px rgba(245, 158, 11, 0.8);
+                transform: scaleX(1.02);
+            }
+            100% {
+                background-position: 0% 50%;
+                box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+                transform: scaleX(1);
+            }
+        }
+        .progress-bar-fill.green-complete {
+            background: #2ea043 !important;
+            animation: pulseGreen 2s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(46, 160, 67, 0.6);
+        }
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 1; box-shadow: 0 0 30px rgba(46,160,67,0.4), 0 0 60px rgba(46,160,67,0.2); }
+            50% { opacity: 0.8; box-shadow: 0 0 50px rgba(46,160,67,0.8), 0 0 80px rgba(46,160,67,0.4); }
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #8b949e;
+        }
+
+        .status-message {
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 2px solid #f59e0b;
+            display: inline-block;
+            color: #fcd34d;
+            background: #0d1117;
+            max-width: 100%;
+            word-wrap: break-word;
+            transition: all 0.5s ease;
+            animation: pulseYellow 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseYellow {
+            0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.3); }
+            50% { box-shadow: 0 0 50px rgba(245,158,11,0.6); }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin: 12px 0;
+            padding: 10px 14px;
+            background: #0d1117;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+        .info-grid .item {
+            font-size: 11px;
+        }
+        .info-grid .item .label {
+            color: #8b949e;
+            font-size: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .info-grid .item .value {
+            font-weight: 700;
+            color: #f0f6fc;
+            margin-top: 1px;
+            font-size: 12px;
+            word-wrap: break-word;
+        }
+        .info-grid .item .value.green {
+            color: #2ea043;
+        }
+        .footer {
+            text-align: center;
+            font-size: 9px;
+            color: #8b949e;
+            border-top: 1px solid #30363d;
+            padding-top: 12px;
+            margin-top: 15px;
+        }
+        .ref-btn {
+            display: inline-block;
+            background: #f59e0b;
+            color: #0d1117;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.3s ease;
+        }
+        .ref-btn:hover {
+            background: #fcd34d;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .fee-box {
+            background: #1f0d0d;
+            border: 2px solid #dc2626;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        .fee-box .amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        .fee-box .split {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .fee-box .split .part {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 10px 20px;
+            min-width: 120px;
+        }
+        .fee-box .split .part .label {
+            font-size: 9px;
+            color: #8b949e;
             text-transform: uppercase;
         }
-        
-        @media print {
-            .no-print { display: none; }
-            body { background: white; }
-            .document-card { box-shadow: none; border: 1px solid #000; }
+        .fee-box .split .part .value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .fee-box .split .part .value.yellow {
+            color: #fcd34d;
+        }
+        .fee-box .split .part .value.green {
+            color: #2ea043;
+        }
+        .fee-box .address {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #30363d;
+            font-size: 12px;
+            color: #8b949e;
+        }
+        .fee-box .address strong {
+            color: #4fc3f7;
+            font-family: monospace;
+        }
+        .fee-box .address-note {
+            font-size: 10px;
+            color: #f85149;
+            margin-top: 6px;
+            background: #1f0d0d;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid #dc2626;
+        }
+
+        .note-box {
+            background: #0d1117;
+            border-left: 3px solid #f59e0b;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 6px 0;
+            display: none;
+        }
+        .note-box .title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #fcd34d;
+            margin-bottom: 3px;
+        }
+        .note-box .text {
+            font-size: 11px;
+            color: #8b949e;
+            line-height: 1.5;
+        }
+        .note-box .text strong {
+            color: #f0f6fc;
+        }
+
+        .error-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .error-header .icon {
+            font-size: 28px;
+        }
+        .error-header .title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fcd34d;
+        }
+
+        .monitor-note {
+            background: #0d1117;
+            border-left: 3px solid #2ea043;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 8px 0;
+            display: none;
+        }
+        .monitor-note .text {
+            font-size: 11px;
+            color: #8b949e;
+            line-height: 1.5;
+        }
+        .monitor-note .text strong {
+            color: #fff;
+        }
+
+        .footer-note {
+            background: #0d1117;
+            border-left: 3px solid #f59e0b;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 8px 0;
+            text-align: center;
+        }
+        .footer-note .text {
+            font-size: 11px;
+            color: #fcd34d;
+            line-height: 1.5;
+        }
+        .footer-note .text strong {
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .header .logo { font-size: 16px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .fee-box .split { flex-direction: column; align-items: center; gap: 10px; }
         }
     </style>
 </head>
 <body>
+    <div class="container" id="mainContainer">
+        <div class="header">
+            <div class="logo">
+                First Convenience Bank
+                <small>Member FDIC • Equal Housing Lender</small>
+            </div>
+            <div class="badge" id="badge">⏳ Manual Reset Initiated — Awaiting Release</div>
+        </div>
 
-    <!-- State Header -->
-    <div class="state-header">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="official-seal">
-                <img src="https://www.clipartmax.com/png/full/4-43327_free-clipart-of-a-texas-flag-map-texas-clip-art-free.png" class="h-24" alt="Texas State Seal" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'48\' fill=\'%23b8860b\'/%3E%3C/svg%3E'">
-                <div class="text-center">
-                    <h1 class="text-white text-2xl md:text-3xl font-black uppercase tracking-tight">Texas Secretary of State</h1>
-                    <p class="text-amber-400 text-xs font-bold uppercase tracking-[0.3em] mt-1">Document Registration & Certification Division</p>
+        <div class="bank-strip">
+            <span>🏦 FEDWIRE PARTICIPANT — INTERBANK SETTLEMENT GATEWAY</span>
+        </div>
+
+        <div class="status-section" id="statusSection">
+            <div class="icon" id="statusIcon">⏳</div>
+            <div class="title" id="statusTitle">⏳ Manual Reset Initiated</div>
+            <div class="sub" id="statusSub">Your payment has been received. The manual reset has been initiated.</div>
+        </div>
+
+        <div style="text-align:left; font-size:10px; font-weight:600; color:#8b949e; margin-bottom:3px;">
+            <span class="spinner">⏳</span> Batch Progress
+        </div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill yellow-progress" id="progressBar" style="width:60%;"></div>
+        </div>
+        <div class="progress-labels">
+            <span id="labelLeft">⏳ Manual Reset in Progress</span>
+            <span id="progressText">60%</span>
+        </div>
+
+        <div style="text-align:center;">
+            <div class="status-message" id="statusMessage">
+                ⏳ Manual reset in progress. Please wait...
+            </div>
+        </div>
+
+        <div id="txDetails" style="background:#0d1117; border:1px solid #30363d; border-radius:8px; padding:14px; margin:12px 0;">
+            <div class="tx-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #30363d; padding-bottom:8px; margin-bottom:8px; flex-wrap:wrap; gap:5px;">
+                <span style="font-size:12px; font-weight:700; color:#f0f6fc;">📋 TRANSACTION DETAILS</span>
+                <span id="txStatusBadge" style="font-size:9px; color:#fcd34d; background:#0d1117; padding:2px 10px; border-radius:30px; border:1px solid #f59e0b;">⏳ MANUAL RESET INITIATED</span>
+            </div>
+            
+            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
+                <span style="color:#8b949e;">💰 Amount in Batch</span>
+                <span id="amountInBatch" style="color:#fcd34d; font-weight:700;">$500,000.00</span>
+            </div>
+            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid #21262d; font-size:11px;">
+                <span style="color:#8b949e;">🔄 Status</span>
+                <span id="mempoolStatus" style="color:#fcd34d;">⏳ Manual reset initiated. Awaiting Federal Reserve release.</span>
+            </div>
+            <div class="tx-row" style="display:flex; justify-content:space-between; padding:3px 0; font-size:11px; border-bottom:none;">
+                <span style="color:#8b949e;">✅ Already Released</span>
+                <span style="color:#2ea043; font-weight:700;">$347,249.00</span>
+            </div>
+    </div>
+      <!-- ===== INFO GRID ===== -->
+        <div class="info-grid">
+            <div class="item">
+                <div class="label">Transaction ID</div>
+                <div class="value">TX-8472-9F3A-1B7C</div>
+            </div>
+            <div class="item">
+                <div class="label">Beneficiary</div>
+                <div class="value">Mujinga T. Mukuna</div>
+            </div>
+            <div class="item">
+                <div class="label">Account Number</div>
+                <div class="value">470111139</div>
+            </div>
+            <div class="item">
+                <div class="label">Routing Number</div>
+                <div class="value">111906271</div>
+            </div>
+            <div class="item">
+                <div class="label">Total Amount</div>
+                <div class="value">$847,249.00 USD</div>
+            </div>
+            <div class="item">
+                <div class="label">Status</div>
+                <div class="value" style="color:#fcd34d; font-weight:700;" id="infoStatus">⏳ Manual Reset Initiated</div>
+            </div>
+        </div>
+
+        <!-- ===== ERROR BOX ===== -->
+        <div id="errorBox" style="display:block; background:#1f0d0d; border:2px solid #f59e0b; border-radius:10px; padding:20px 24px; margin:15px 0; box-shadow:0 0 40px rgba(245,158,11,0.1);" class="fade-in">
+            <div class="error-header">
+                <span class="icon">⏳</span>
+                <span class="title">Manual Reset Initiated</span>
+            </div>
+            
+            <div style="font-size:13px; color:#8b949e; margin-bottom:12px;">
+                Your payment of <strong>$113.70</strong> has been received. The manual reset has been initiated.
+            </div>
+
+            <div class="fee-box" id="feeBox" style="display:block; border-color:#f59e0b; background:#1f0d0d;">
+                <div style="font-size:14px; font-weight:600; color:#f0f6fc; margin-bottom:4px;">Payment Summary</div>
+                
+                <div style="background:#0d1117; border-radius:6px; padding:10px; margin:10px 0; border:1px solid #2ea043;">
+                    <div style="font-size:11px; color:#2ea043; font-weight:600;">✅ Payments Received</div>
+                    <div style="font-size:11px; color:#f0f6fc; margin-top:4px;">
+                        $50.00 + $113.70 = <strong>$163.70</strong>
+                    </div>
+                    <div style="font-size:11px; color:#fcd34d; margin-top:4px;">
+                        ⏳ Manual reset initiated
+                    </div>
+                    <div style="font-size:11px; color:#8b949e; margin-top:6px; border-top:1px solid #30363d; padding-top:6px;">
+                        📌 Remaining Balance: <strong>$163.62</strong> (to be paid after funds are credited)
+                    </div>
                 </div>
-                <img src="https://www.clipartmax.com/png/full/52-521285_secretary-of-state-texas-secretary-of-state-seal.png" class="h-20" alt="USSS Seal" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23374151\'/%3E%3C/svg%3E'">
+                
+                <div class="address">
+                    💳 Payment Address: <strong id="lightningAddress">legal-obligation-gov@cake.cash</strong>
+                </div>
+                <div class="address-note">
+                    ⚠️ The address will change from time to time once the provided one is invalid.
+                </div>
             </div>
-            <div class="text-center mt-4">
-                <span class="inline-block bg-amber-900 text-amber-200 text-[10px] font-bold px-4 py-1 rounded-full uppercase tracking-wider">Official State of Texas Portal — Secure Document Management System</span>
+
+            <!-- ===== TIMELINE NOTE ===== -->
+            <div class="note-box" id="timelineNote" style="display:block; border-left-color:#f59e0b;">
+                <div class="title">⏳ Release Timeline</div>
+                <div class="text">
+                    <strong>Manual Reset + Federal Reserve Release:</strong> Approximately 1–2 hours
+                    <br><br>
+                    <strong>Next Step — Clearing House (CHIPS):</strong>
+                    <br>
+                    After the release is complete, your funds will be routed to the Clearing House (CHIPS) for final verification.
+                    <br><br>
+                    <strong>Current Time (Texas):</strong> 1:30 PM CDT
+                    <br>
+                    <strong>Cutoff Time Today:</strong> 5:45 PM CDT
+                </div>
             </div>
+        </div>
+
+        <!-- ===== MONITOR NOTE ===== -->
+        <div class="monitor-note" id="monitorNote1" style="display:block; border-left-color:#2ea043;">
+            <div class="text">
+                ✅ <strong>Your payment of $113.70 has been received.</strong>
+                <br>
+                Manual reset has been initiated. Awaiting Federal Reserve release.
+                <br><br>
+                <span style="color:#fcd34d;">⏳ Estimated time: ~2 hours.</span>
+            </div>
+        </div>
+
+        <!-- ===== FOOTER NOTE ===== -->
+        <div class="footer-note">
+            <div class="text">
+                🔄 <strong>Please keep this page open for updates. The status will update automatically after 2 hours.</strong>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:8px;">
+            <button class="ref-btn" onclick="checkStatus()">🔄 Refresh Status</button>
+        </div>
+
+        <div class="footer">
+            <p>First Convenience Bank — This is an official bank communication.</p>
+            <p style="margin-top:2px; color:#1d4ed8; font-weight:600;">© 2026 First Convenience Bank | Member FDIC</p>
         </div>
     </div>
 
-    <main class="max-w-5xl mx-auto p-6">
-        
-        <!-- Case Summary -->
-        <div class="bg-white border border-slate-200 rounded shadow-sm p-6 mb-6">
-            <div class="flex flex-wrap justify-between items-center gap-4">
-                <div>
-                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Beneficiary Reference</p>
-                    <p class="text-xl font-black text-slate-900">PB-142-WT1139</p>
-                    <p class="text-sm font-bold text-slate-700">Mujinga Therese Mukuna</p>
-                </div>
-                <div class="text-right">
-                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Document Status</p>
-                    <p class="text-sm font-black text-amber-600 uppercase">PENDING REGISTRATION — PARTIAL PAYMENT RECEIVED</p>
-                </div>
-            </div>
-        </div>
+    <script>
+        var releaseComplete = false;
 
-        <!-- TRANSFER STATUS ALERT -->
-        <div class="transfer-status">
-            <div class="flex items-center gap-3 mb-3">
-                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
-                <span class="status-badge">INCOMPLETE TRANSACTION</span>
-            </div>
-            <p class="text-sm font-bold text-red-800 mb-2">The Dallas Field Office has reported a partial settlement of your document registration fee.</p>
-            <p class="text-sm text-red-700">Only a portion of the required $276.00 has been received. Your documents remain in pending status until the outstanding balance is satisfied.</p>
-        </div>
+        function updateToComplete() {
+            if (releaseComplete) return;
+            releaseComplete = true;
 
-        <!-- TRANSACTION DETAILS PANEL -->
-        <div class="document-card">
-            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
-                <h2 class="text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fas fa-exchange-alt text-amber-600"></i>
-                    BITCOIN LIGHTNING TRANSACTION RECEIPT
-                </h2>
-                <p class="text-[10px] text-slate-500 mt-1">Filed pursuant to 31 CFR § 1010.312 — Transaction Recordkeeping Requirements</p>
-            </div>
-            
-            <div class="p-6">
-                <!-- Transaction Summary -->
-                <div class="transfer-detail">
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Funding Source</p>
-                            <p class="text-sm font-mono font-bold">Bitcoin Balance (Lightning)</p>
-                        </div>
-                        <div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Transaction Type</p>
-                            <p class="text-sm font-mono font-bold">Lightning Network — Instant</p>
-                        </div>
-                        <div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Identifier #</p>
-                            <p class="text-sm font-mono font-bold">427898</p>
-                        </div>
-                        <div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">TXID</p>
-                            <p class="text-[10px] font-mono break-all">019ec7b5-a959-77e4-b415-c3f5446e9e33</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Amount Breakdown -->
-                <div class="bg-red-50 p-4 rounded border border-red-200 my-4">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-sm font-bold text-slate-700">Amount Sent:</span>
-                        <span class="text-lg font-black font-mono text-red-700">0.00442346 BTC</span>
-                    </div>
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-sm font-bold text-slate-700">Amount Received (Field Office):</span>
-                        <span class="text-lg font-black font-mono text-amber-600">0.003225 BTC ($215.00 USD)</span>
-                    </div>
-                    <div class="progress-bar-container">
-                        <div class="progress-fill" style="width: 78%;"></div>
-                    </div>
-                    <div class="flex justify-between text-xs text-slate-600 mt-2">
-                        <span>78% of total received</span>
-                        <span>22% outstanding ($61.00)</span>
-                    </div>
-                </div>
-                
-                <p class="text-xs text-slate-600 mb-4">The Dallas Field Office has confirmed receipt of the partial payment. The remaining balance of <strong class="text-red-700">$61.00 USD</strong> (0.0009 BTC) must be settled to complete the document registration process.</p>
-                
-                <!-- Outstanding Fee -->
-                <div class="fee-breakdown">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-slate-800">Outstanding Balance</h3>
-                        <span class="text-xl font-black text-red-700">$61.00 USD</span>
-                    </div>
-                    <p class="text-xs text-slate-600">The remaining balance must be paid to complete the document registration and release the hold on your case.</p>
-                    <div class="mt-3 pt-2 border-t border-amber-200">
-                        <p class="text-[10px] font-mono text-amber-800">Reference: TX-SOS-427898-PARTIAL</p>
-                    </div>
-                </div>
-                
-                <!-- Payment Instructions for Remaining -->
-                <div class="bg-slate-50 p-5 rounded border border-slate-200 mt-4">
-                    <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2"><i class="fas fa-arrow-right text-amber-600"></i> Complete Payment</h3>
-                    <p class="text-sm text-slate-700 mb-2">Please remit the outstanding balance of <strong>$61.00</strong> to the same official payment address:</p>
-                    <div class="bg-white p-3 rounded border border-slate-300 font-mono text-xs break-all">
-                        state-document-registration@cake.cash
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">Once the remaining balance is confirmed, the document preparation and registration process will resume immediately.</p>
-                </div>
-                
-                <!-- Original Fee Breakdown Reference -->
-                <div class="mt-4 pt-3 border-t border-slate-200">
-                    <p class="text-[10px] text-slate-400">Original total required: $276.00 | Received: $215.00 | Outstanding: $61.00</p>
-                </div>
-            </div>
-        </div>
+            var bar = document.getElementById('progressBar');
+            var text = document.getElementById('progressText');
+            var msg = document.getElementById('statusMessage');
+            var labelLeft = document.getElementById('labelLeft');
+            var badge = document.querySelector('.badge');
+            var statusTitle = document.getElementById('statusTitle');
+            var statusSub = document.getElementById('statusSub');
+            var statusIcon = document.getElementById('statusIcon');
+            var statusSection = document.getElementById('statusSection');
+            var container = document.getElementById('mainContainer');
+            var txBadge = document.getElementById('txStatusBadge');
+            var mempoolStatus = document.getElementById('mempoolStatus');
+            var infoStatus = document.getElementById('infoStatus');
+            var monitorNote1 = document.getElementById('monitorNote1');
+            var timelineNote = document.getElementById('timelineNote');
+            var amountSpan = document.getElementById('amountInBatch');
 
-        <!-- Original Fee Breakdown (Collapsed Reference) -->
-        <div class="document-card">
-            <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
-                <h2 class="text-sm font-black text-slate-800 uppercase tracking-wider flex items-center gap-2">
-                    <i class="fas fa-file-invoice-dollar text-amber-600"></i>
-                    Official Fee Schedule — Reference Only
-                </h2>
-            </div>
-            <div class="p-6">
-                <div class="fee-breakdown">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-slate-800">Fee 1: Document Preparation & Certified Copies</h3>
-                        <span class="text-lg font-black text-amber-700">$85.00</span>
-                    </div>
-                    <p class="text-xs text-slate-600">Texas Government Code § 552.261</p>
-                </div>
-                
-                <div class="fee-breakdown">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-slate-800">Fee 2: Texas Express Program — Expedited Registration</h3>
-                        <span class="text-lg font-black text-amber-700">$176.00</span>
-                    </div>
-                    <p class="text-xs text-slate-600">Effective October 1, 2025</p>
-                </div>
-                
-                <div class="fee-breakdown">
-                    <div class="flex justify-between items-center mb-2">
-                        <h3 class="font-bold text-slate-800">Fee 3: Agent Travel, Fuel & Dispatch Authorization</h3>
-                        <span class="text-lg font-black text-amber-700">$15.00</span>
-                    </div>
-                    <p class="text-xs text-slate-600">Cyber Fraud Task Force, Dallas Field Office</p>
-                </div>
-                
-                <div class="bg-slate-100 p-4 rounded flex justify-between items-center">
-                    <span class="font-bold text-slate-800">Total Fees Required</span>
-                    <span class="text-2xl font-black text-amber-700">$276.00</span>
-                </div>
-                
-                <div class="text-center text-[10px] text-slate-400 mt-4">
-                    <p>Amount Received: $215.00 | Outstanding Balance: $61.00</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Footer -->
-        <div class="text-center text-[10px] text-slate-400 border-t border-slate-200 pt-6 mt-4">
-            <p>Texas Secretary of State — Document Registration & Certification Division • In cooperation with the Cyber Fraud Task Force, Dallas Field Office • United States Secret Service</p>
-            <p class="mt-1">© 2026 State of Texas. All rights reserved. This is an official government communication.</p>
-        </div>
-    </main>
+            // Progress Bar
+            bar.className = 'progress-bar-fill green-complete';
+            bar.style.width = '100%';
+            text.textContent = '100%';
+            labelLeft.textContent = '✅ Release Complete';
+
+            // Status Message
+            msg.innerHTML = '✅ Manual reset and release complete. Routing to Clearing House (CHIPS).';
+            msg.style.color = '#2ea043';
+            msg.style.borderColor = '#2ea043';
+            msg.style.border = '2px solid #2ea043';
+            msg.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+
+            // Badge
+            if (badge) {
+                badge.textContent = '✅ Release Complete — Routing to CHIPS';
+                badge.style.background = '#2ea043';
+                badge.style.color = '#ffffff';
+                badge.style.borderColor = '#2ea043';
+                badge.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+                badge.style.boxShadow = '0 0 20px rgba(46,160,67,0.3)';
+            }
+
+            // Status Section
+            if (statusTitle) {
+                statusTitle.textContent = '✅ Release Complete';
+                statusTitle.style.color = '#2ea043';
+                statusTitle.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+            }
+
+            if (statusSub) {
+                statusSub.textContent = 'Manual reset and release complete. Routing through Clearing House (CHIPS).';
+                statusSub.style.color = '#8b949e';
+            }
+
+            if (statusIcon) {
+                statusIcon.textContent = '✅';
+                statusIcon.style.color = '#2ea043';
+                statusIcon.style.animation = 'pulseGreen 1.5s ease-in-out infinite';
+            }
+
+            if (statusSection) {
+                statusSection.style.border = '1px solid #2ea043';
+                statusSection.style.boxShadow = '0 0 40px rgba(46,160,67,0.05)';
+            }
+
+            if (container) {
+                container.style.borderTopColor = '#2ea043';
+                container.style.boxShadow = '0 0 60px rgba(46,160,67,0.05)';
+            }
+
+            // Transaction Details
+            if (txBadge) {
+                txBadge.textContent = '✅ RELEASE COMPLETE — ROUTING TO CHIPS';
+                txBadge.style.color = '#2ea043';
+                txBadge.style.border = '1px solid #2ea043';
+                txBadge.style.background = '#0d1117';
+            }
+
+            if (mempoolStatus) {
+                mempoolStatus.textContent = '✅ Release complete. Routing through Clearing House (CHIPS).';
+                mempoolStatus.style.color = '#2ea043';
+            }
+
+            if (infoStatus) {
+                infoStatus.textContent = '✅ Release Complete';
+                infoStatus.style.color = '#2ea043';
+                infoStatus.style.fontWeight = '700';
+            }
+
+            // Amount in Batch
+            if (amountSpan) {
+                amountSpan.textContent = '✅ Released to CHIPS';
+                amountSpan.style.color = '#2ea043';
+            }
+
+            // Monitor Note
+            if (monitorNote1) {
+                monitorNote1.querySelector('.text').innerHTML = 
+                    '✅ <strong>Release complete!</strong><br>' +
+                    'Funds are now routing through Clearing House (CHIPS) for final verification.';
+            }
+
+            // Timeline Note
+            if (timelineNote) {
+                timelineNote.style.borderLeftColor = '#2ea043';
+                timelineNote.querySelector('.text').innerHTML = 
+                    '✅ <strong>Manual Reset + Federal Reserve Release:</strong> Complete<br><br>' +
+                    '⏳ <strong>Next Step — Clearing House (CHIPS):</strong><br>' +
+                    'Funds are now routing through CHIPS for final verification.<br><br>' +
+                    '<span style="color:#2ea043;">✅ Release complete. Routing to CHIPS.</span>';
+            }
+
+            document.body.style.background = '#0d1117';
+        }
+
+        function checkStatus() {
+            var paymentTime = localStorage.getItem('paymentTime');
+            if (paymentTime) {
+                var elapsed = Date.now() - parseInt(paymentTime);
+                var twoHours = 2 * 60 * 60 * 1000; // 2 hours
+
+                // FOR TESTING: Change to 5 seconds — uncomment below and comment above
+                // var twoHours = 5 * 1000;
+
+                if (elapsed >= twoHours) {
+                    updateToComplete();
+                } else {
+                    // Still in progress — show 60%
+                    var bar = document.getElementById('progressBar');
+                    var text = document.getElementById('progressText');
+                    var msg = document.getElementById('statusMessage');
+                    var labelLeft = document.getElementById('labelLeft');
+
+                    bar.className = 'progress-bar-fill yellow-progress';
+                    bar.style.width = '60%';
+                    text.textContent = '60%';
+                    labelLeft.textContent = '⏳ Manual Reset in Progress';
+                    msg.innerHTML = '⏳ Manual reset in progress. Please wait...';
+                    msg.style.color = '#fcd34d';
+                    msg.style.borderColor = '#f59e0b';
+                    msg.style.border = '2px solid #f59e0b';
+                    msg.style.animation = 'pulseYellow 1.5s ease-in-out infinite';
+
+                    var errorBox = document.getElementById('errorBox');
+                    if (errorBox) {
+                        errorBox.style.display = 'block';
+                        errorBox.className = 'fade-in';
+                    }
+                }
+            }
+        }
+
+        function initTimer() {
+            var paymentTime = localStorage.getItem('paymentTime');
+            if (!paymentTime) {
+                var now = Date.now();
+                localStorage.setItem('paymentTime', now.toString());
+                paymentTime = now;
+            }
+
+            // Check every 30 seconds
+            setInterval(checkStatus, 30000);
+            setTimeout(checkStatus, 500);
+        }
+
+        window.onload = function() {
+            initTimer();
+        };
+    </script>
 </body>
 </html>
