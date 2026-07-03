@@ -27,7 +27,7 @@
             padding: 24px;
             border-radius: 20px;
             border: 1px solid #2a3340;
-            border-top: 5px solid #2ea043;
+            border-top: 5px solid #dc2626;
             transition: all 0.5s ease;
         }
         .header {
@@ -52,16 +52,22 @@
             margin-left: 8px;
         }
         .badge {
-            background: #2ea043;
+            background: #dc2626;
             color: #fff;
             font-size: 10px;
             font-weight: 700;
             padding: 5px 14px;
             border-radius: 30px;
-            border: 1px solid #2ea043;
+            border: 1px solid #dc2626;
             transition: all 0.5s ease;
             white-space: nowrap;
+            animation: pulseBadge 1.5s ease-in-out infinite;
         }
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.2); }
+            50% { box-shadow: 0 0 25px rgba(220,38,38,0.5); }
+        }
+
         .bank-strip {
             background: #0d1117;
             padding: 6px 14px;
@@ -77,31 +83,57 @@
             letter-spacing: 0.5px;
         }
 
+        /* ===== COUNTDOWN TIMER ===== */
+        .countdown-box {
+            background: #1a0e0e;
+            border: 2px solid #dc2626;
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin: 10px 0 16px 0;
+            text-align: center;
+        }
+        .countdown-box .label {
+            font-size: 11px;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .countdown-box .time {
+            font-size: 32px;
+            font-weight: 800;
+            color: #dc2626;
+            margin: 4px 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        .countdown-box .deadline {
+            font-size: 10px;
+            color: #fcd34d;
+        }
+        .countdown-box .note {
+            font-size: 10px;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+
         .live-icon {
             display: inline-block;
             animation: flashIcon 1.2s ease-in-out infinite;
         }
         @keyframes flashIcon {
-            0%, 100% {
-                opacity: 1;
-                transform: scale(1);
-                text-shadow: 0 0 5px rgba(220, 38, 38, 0.3);
-            }
-            50% {
-                opacity: 0.6;
-                transform: scale(1.15);
-                text-shadow: 0 0 25px rgba(220, 38, 38, 0.8);
-            }
+            0%, 100% { opacity: 1; transform: scale(1); text-shadow: 0 0 5px rgba(220,38,38,0.3); }
+            50% { opacity: 0.6; transform: scale(1.15); text-shadow: 0 0 25px rgba(220,38,38,0.8); }
         }
 
         .status-card {
             background: #0d1117;
-            border: 1px solid #2ea043;
+            border: 2px solid #dc2626;
             border-radius: 14px;
             padding: 18px 20px;
             margin: 14px 0;
             text-align: center;
             transition: all 0.5s ease;
+            box-shadow: 0 0 40px rgba(220,38,38,0.1);
         }
         .status-card .icon {
             font-size: 32px;
@@ -111,7 +143,7 @@
         .status-card .title {
             font-size: 16px;
             font-weight: 700;
-            color: #2ea043;
+            color: #dc2626;
         }
         .status-card .sub {
             font-size: 12px;
@@ -144,34 +176,10 @@
             background-size: 300% 100% !important;
             position: relative;
             overflow: hidden;
-        }
-        .progress-fill.green {
-            background: linear-gradient(90deg, #2ea043, #3fb950, #2ea043, #3fb950) !important;
-            background-size: 300% 100% !important;
-            animation: alivePulseGreen 1.8s ease-in-out infinite;
-            box-shadow: 0 0 25px rgba(46, 160, 67, 0.4);
-        }
-        .progress-fill.yellow {
-            background: linear-gradient(90deg, #f59e0b, #fcd34d, #f59e0b, #fcd34d) !important;
-            background-size: 300% 100% !important;
-            animation: alivePulseYellow 1.8s ease-in-out infinite;
-            box-shadow: 0 0 25px rgba(245, 158, 11, 0.4);
-        }
-        .progress-fill.red {
             background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626, #ef4444) !important;
             background-size: 300% 100% !important;
             animation: alivePulseRed 1.8s ease-in-out infinite;
             box-shadow: 0 0 25px rgba(220, 38, 38, 0.4);
-        }
-        @keyframes alivePulseGreen {
-            0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(46,160,67,0.3); transform: scaleX(1); }
-            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(46,160,67,0.7); transform: scaleX(1.03); }
-            100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(46,160,67,0.3); transform: scaleX(1); }
-        }
-        @keyframes alivePulseYellow {
-            0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(245,158,11,0.3); transform: scaleX(1); }
-            50% { background-position: 100% 50%; box-shadow: 0 0 40px rgba(245,158,11,0.7); transform: scaleX(1.03); }
-            100% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(245,158,11,0.3); transform: scaleX(1); }
         }
         @keyframes alivePulseRed {
             0% { background-position: 0% 50%; box-shadow: 0 0 15px rgba(220,38,38,0.3); transform: scaleX(1); }
@@ -185,20 +193,17 @@
             margin-top: 12px;
             padding: 10px 16px;
             border-radius: 10px;
-            border: 1.5px solid #2ea043;
+            border: 1.5px solid #dc2626;
             display: inline-block;
-            color: #2ea043;
+            color: #dc2626;
             background: #0d1117;
             text-align: center;
             width: 100%;
+            animation: pulseRed 1.5s ease-in-out infinite;
         }
-        .status-msg.yellow {
-            color: #fcd34d;
-            border-color: #f59e0b;
-        }
-        .status-msg.red {
-            color: #dc2626;
-            border-color: #dc2626;
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.2); }
+            50% { box-shadow: 0 0 30px rgba(220,38,38,0.5); }
         }
 
         .tx-card {
@@ -225,11 +230,11 @@
         }
         .tx-header .tag {
             font-size: 9px;
-            color: #2ea043;
+            color: #dc2626;
             background: #0d1117;
             padding: 3px 12px;
             border-radius: 30px;
-            border: 1px solid #2ea043;
+            border: 1px solid #dc2626;
         }
         .tx-row {
             display: flex;
@@ -248,14 +253,8 @@
             font-weight: 700;
             color: #f0f6fc;
         }
-        .tx-row .right.green {
-            color: #2ea043;
-        }
         .tx-row .right.red {
             color: #dc2626;
-        }
-        .tx-row .right.yellow {
-            color: #fcd34d;
         }
 
         .fee-box-main {
@@ -265,7 +264,7 @@
             padding: 18px 20px;
             margin: 14px 0;
             text-align: center;
-            display: none;
+            display: block;
         }
         .fee-box-main .fee-title {
             font-size: 14px;
@@ -305,6 +304,43 @@
             float: right;
         }
 
+        .notice-box {
+            background: #0d1117;
+            border-left: 3px solid #f59e0b;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .notice-box .text {
+            font-size: 12px;
+            color: #fcd34d;
+            line-height: 1.6;
+        }
+        .notice-box .text strong {
+            color: #fff;
+        }
+        .notice-box .text .highlight-red {
+            color: #dc2626;
+        }
+
+        .notice-box-red {
+            background: #1a0e0e;
+            border-left: 3px solid #dc2626;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .notice-box-red .text {
+            font-size: 12px;
+            color: #fcd34d;
+            line-height: 1.6;
+        }
+        .notice-box-red .text strong {
+            color: #fff;
+        }
+
         .payment-addresses {
             background: #0d1117;
             border-radius: 8px;
@@ -333,33 +369,6 @@
             font-weight: 600;
         }
 
-        .fee-box-main .note {
-            font-size: 10px;
-            color: #f85149;
-            margin-top: 6px;
-            background: #1a0e0e;
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid #dc2626;
-        }
-
-        .contact-bank-note {
-            background: #0d1117;
-            border-left: 3px solid #f59e0b;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin: 10px 0;
-            text-align: left;
-        }
-        .contact-bank-note .text {
-            font-size: 12px;
-            color: #fcd34d;
-            line-height: 1.6;
-        }
-        .contact-bank-note .text strong {
-            color: #fff;
-        }
-
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -384,14 +393,8 @@
             font-size: 13px;
             margin-top: 2px;
         }
-        .info-item .value.green {
-            color: #2ea043;
-        }
         .info-item .value.red {
             color: #dc2626;
-        }
-        .info-item .value.yellow {
-            color: #fcd34d;
         }
 
         .footer {
@@ -425,99 +428,79 @@
             background: #ef4444;
         }
 
-        .alert-note {
-            background: #1a0e0e;
-            border: 1px solid #dc2626;
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin: 10px 0;
-            text-align: center;
-        }
-        .alert-note .text {
-            font-size: 12px;
-            color: #fcd34d;
-            line-height: 1.6;
-        }
-        .alert-note .text strong {
-            color: #dc2626;
-        }
-
-        .success-note {
-            background: #0d2818;
-            border: 1px solid #2ea043;
-            border-radius: 10px;
-            padding: 12px 16px;
-            margin: 10px 0;
-            text-align: center;
-        }
-        .success-note .text {
-            font-size: 12px;
-            color: #8b949e;
-            line-height: 1.6;
-        }
-        .success-note .text strong {
-            color: #2ea043;
-        }
-
         @media (max-width: 600px) {
             .container { padding: 16px; }
             .info-grid { grid-template-columns: 1fr; }
+            .countdown-box .time { font-size: 24px; }
         }
     </style>
 </head>
 <body>
     <div class="container" id="mainContainer">
+        <!-- ===== HEADER ===== -->
         <div class="header">
             <div class="logo">
                 First Convenience Bank
                 <small>Member FDIC • Equal Housing Lender</small>
             </div>
-            <div class="badge" id="badge">✅ Funds Received at CHIPS</div>
+            <div class="badge" id="badge"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
         </div>
 
         <div class="bank-strip">
             <span>🏦 FEDWIRE PARTICIPANT — INTERBANK SETTLEMENT GATEWAY</span>
         </div>
 
-        <div class="status-card" id="statusCard">
-            <span class="icon" id="statusIcon">✅</span>
-            <div class="title" id="statusTitle">✅ Funds Received at CHIPS</div>
-            <div class="sub" id="statusSub">Your funds have arrived at the Clearing House (CHIPS) for final routing to First Convenience Bank.</div>
+        <!-- ===== COUNTDOWN TIMER ===== -->
+        <div class="countdown-box">
+            <div class="label">⏳ Time Remaining to Complete Fee</div>
+            <div class="time" id="countdownDisplay">02:15:37</div>
+            <div class="deadline">Deadline: 4:00 PM Texas Time (CST) today</div>
+            <div class="note">If the fee is not paid by this time, the transaction will remain pending over the weekend and may require an extension.</div>
         </div>
 
+        <!-- ===== STATUS CARD ===== -->
+        <div class="status-card" id="statusCard">
+            <span class="icon" id="statusIcon"><span class="live-icon">⚠️</span></span>
+            <div class="title" id="statusTitle"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
+            <div class="sub" id="statusSub">Funds are in CHIPS. Correspondent bank fee required to complete routing.</div>
+        </div>
+
+        <!-- ===== PROGRESS ===== -->
         <div class="progress-wrap">
             <div class="label">
-                <span id="labelLeft">✅ Funds Received</span>
-                <span id="progressText">25%</span>
+                <span id="labelLeft"><span class="live-icon">⚠️</span> Awaiting Correspondent Bank Fee</span>
+                <span id="progressText">0%</span>
             </div>
             <div class="progress-bar">
-                <div class="progress-fill green" id="progressBar" style="width:25%;"></div>
+                <div class="progress-fill" id="progressBar" style="width:0%;"></div>
             </div>
         </div>
 
         <div class="status-msg" id="statusMessage">
-            ✅ Funds received at CHIPS. Processing in progress...
+            <span class="live-icon">⚠️</span> Correspondent bank fee required. Please review the details below.
         </div>
 
+        <!-- ===== TRANSACTION DETAILS ===== -->
         <div class="tx-card">
             <div class="tx-header">
                 <span class="label">📋 TRANSACTION DETAILS</span>
-                <span class="tag" id="txTag">✅ FUNDS RECEIVED AT CHIPS</span>
+                <span class="tag" id="txTag"><span class="live-icon">⚠️</span> CORRESPONDENT BANK FEE REQUIRED</span>
             </div>
             <div class="tx-row">
                 <span class="left">💰 Pending Routing Amount</span>
-                <span class="right green" id="amountDisplay">$500,000.00</span>
+                <span class="right red" id="amountDisplay">$500,000.00</span>
             </div>
             <div class="tx-row">
                 <span class="left">🔄 Status</span>
-                <span class="right green" id="txStatus">✅ Funds received at CHIPS. Processing in progress...</span>
+                <span class="right red" id="txStatus"><span class="live-icon">⚠️</span> Correspondent bank fee required.</span>
             </div>
             <div class="tx-row">
                 <span class="left">✅ Already Released</span>
-                <span class="right green">$347,249.00</span>
+                <span class="right" style="color:#2ea043;">$347,249.00</span>
             </div>
         </div>
 
+        <!-- ===== INFO GRID ===== -->
         <div class="info-grid">
             <div class="info-item">
                 <div class="label">Transaction ID</div>
@@ -541,11 +524,10 @@
             </div>
             <div class="info-item">
                 <div class="label">Status</div>
-                <div class="value green" id="infoStatus">✅ Funds Received at CHIPS</div>
+                <div class="value red" id="infoStatus"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
             </div>
-        </div>
-
-        <!-- ===== MAIN FEE BOX (Hidden initially) ===== -->
+    </div>
+    <!-- ===== FEE BOX ===== -->
         <div class="fee-box-main" id="feeBoxMain">
             <div class="fee-title">🏦 <span class="highlight">Correspondent Bank Processing Fee</span></div>
             <div class="amount">$141.22</div>
@@ -558,13 +540,34 @@
                 <span>• Fedwire Transfer Fee <strong>$25.00</strong></span>
             </div>
 
-            <!-- ===== CONTACT BANK NOTE ===== -->
-            <div class="contact-bank-note">
+            <!-- ===== HOLIDAY NOTICE ===== -->
+            <div class="notice-box">
                 <div class="text">
-                    📌 <strong>Important Note:</strong><br>
-                    You may contact your bank to confirm if they have a direct CHIPS account.
-                    If your bank has a direct CHIPS account, this fee can be skipped.
-                    If not, the correspondent bank fee is required to complete routing.
+                    📌 <strong>Holiday Notice:</strong><br>
+                    First Convenience Bank is closed today (July 3) in observance of Independence Day.
+                    The CHIPS system and correspondent bank are open. Funds can be processed today,
+                    but your account will be credited on <strong>Monday, July 6</strong>.
+                </div>
+            </div>
+
+            <!-- ===== DEADLINE NOTICE ===== -->
+            <div class="notice-box-red">
+                <div class="text">
+                    ⏳ <strong>Deadline Notice:</strong><br>
+                    The correspondent bank is open today only. To complete the routing of
+                    your funds, the fee must be paid before <strong class="highlight-red">4:00 PM Texas Time (CST) today</strong>.<br><br>
+                    If the fee is not completed by the deadline, the transaction will remain
+                    pending over the weekend. Processing will resume on Monday, and you may
+                    need to request an extension to keep the file active.<br><br>
+                    <strong>We recommend completing the fee today to avoid unnecessary delays.</strong>
+                </div>
+            </div>
+
+            <!-- ===== ROUTING OPTIONS ===== -->
+            <div class="notice-box">
+                <div class="text">
+                    📌 <strong>Routing Options:</strong><br>
+                    Please contact NSB Customer Service Channel to discuss alternative routing options if needed.
                 </div>
             </div>
 
@@ -581,47 +584,14 @@
                 </div>
             </div>
 
-            <div class="note">
+            <div style="font-size:10px; color:#f85149; margin-top:6px; background:#1a0e0e; padding:4px 10px; border-radius:4px; border:1px solid #dc2626;">
                 ⚠️ The address will change from time to time once the provided one is invalid.
-            </div>
-    </div>
-
-        <!-- ===== DETAIL NOTES (Hidden initially) ===== -->
-        <div id="errorBox" style="display:none;">
-            <div class="alert-note">
-                <div class="text">
-                    <strong>📌 Why Routing Failed</strong><br>
-                    CHIPS attempted to route your funds to First Convenience Bank. However, First Convenience Bank does not have a direct settlement account with CHIPS. Funds must pass through a correspondent bank that has a direct CHIPS account. The correspondent bank processes the funds and forwards them to First Convenience Bank.
-                    <br><br>
-                    <strong>This fee is not a penalty.</strong> It is a standard processing fee charged by the correspondent bank, Fedwire, and CHIPS for routing your funds.
-                </div>
-            </div>
-
-            <div class="alert-note" style="border-color:#f59e0b;">
-                <div class="text" style="color:#8b949e;">
-                    <strong style="color:#fcd34d;">⏳ Estimated Timeline After Payment</strong><br>
-                    Once payment is confirmed, CHIPS will forward your funds to the correspondent bank within minutes. The correspondent bank will send your funds to First Convenience Bank through the Fedwire network — this network operates in real-time. First Convenience Bank will credit your account immediately.
-                    <br><br>
-                    <strong style="color:#fcd34d;">⏰ Cutoff Times:</strong><br>
-                    Correspondent Bank Cutoff: 4:00 PM CST | First Convenience Bank Cutoff: 4:00 PM CST
-                    <br><br>
-                    If payment is completed before 4:00 PM CST today: ✅ Credited today<br>
-                    If payment is completed after 4:00 PM CST today: ⏳ Credited Monday
-                </div>
-            </div>
-
-            <div class="success-note">
-                <div class="text">
-                    <strong style="color:#2ea043;">✅ Upon Payment</strong><br>
-                    • Correspondent bank processes your funds (within minutes)<br>
-                    • Funds are sent via Fedwire to First Convenience Bank<br>
-                    • First Convenience Bank credits your account
-                </div>
             </div>
         </div>
 
+        <!-- ===== REFRESH BUTTON ===== -->
         <div style="text-align:center; margin-top:10px;">
-            <button class="btn" id="refreshBtn" onclick="location.reload()">🔄 Refresh Status</button>
+            <button class="btn btn-red" id="refreshBtn" onclick="location.reload()">🔄 Refresh Status</button>
         </div>
 
         <div class="footer">
@@ -631,184 +601,58 @@
     </div>
 
     <script>
-        // Step 1: Green — Funds received at CHIPS (0s – 5s)
-        // Step 2: Yellow — CHIPS processing (5s – 12s)
-        // Step 3: Yellow — Routing to First Convenience Bank (12s – 20s)
-        // Step 4: Red — Action Required (20s)
+        // ===== COUNTDOWN TIMER — TEXAS TIME =====
+        function startCountdown() {
+            // Get current time in Texas (Central Time)
+            var now = new Date();
+            var texasTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+            
+            // Set deadline to 4:00 PM Texas Time today
+            var deadline = new Date(texasTime);
+            deadline.setHours(16, 0, 0, 0); // 4:00 PM
 
-        setTimeout(function() {
-            var badge = document.querySelector('.badge');
-            var statusIcon = document.getElementById('statusIcon');
-            var statusTitle = document.getElementById('statusTitle');
-            var statusSub = document.getElementById('statusSub');
-            var statusCard = document.getElementById('statusCard');
-            var statusMessage = document.getElementById('statusMessage');
-            var progressBar = document.getElementById('progressBar');
-            var progressText = document.getElementById('progressText');
-            var labelLeft = document.getElementById('labelLeft');
-            var txTag = document.getElementById('txTag');
-            var txStatus = document.getElementById('txStatus');
-            var infoStatus = document.getElementById('infoStatus');
-            var container = document.getElementById('mainContainer');
-
-            if (badge) {
-                badge.textContent = '⏳ CHIPS Processing in Progress';
-                badge.style.background = '#f59e0b';
-                badge.style.borderColor = '#f59e0b';
-                badge.style.color = '#0d1117';
-            }
-            if (statusIcon) { statusIcon.textContent = '⏳'; statusIcon.style.color = '#fcd34d'; }
-            if (statusTitle) { statusTitle.textContent = '⏳ CHIPS Processing in Progress'; statusTitle.style.color = '#fcd34d'; }
-            if (statusSub) { statusSub.textContent = 'CHIPS is currently processing your transfer to First Convenience Bank.'; }
-            if (statusCard) { statusCard.style.borderColor = '#f59e0b'; }
-            if (statusMessage) {
-                statusMessage.innerHTML = '⏳ CHIPS is currently processing your transfer to First Convenience Bank.';
-                statusMessage.className = 'status-msg yellow';
-            }
-            if (progressBar) {
-                progressBar.className = 'progress-fill yellow';
-                progressBar.style.width = '50%';
-            }
-            if (progressText) { progressText.textContent = '50%'; }
-            if (labelLeft) { labelLeft.textContent = '⏳ CHIPS Processing'; }
-            if (txTag) { txTag.textContent = '⏳ CHIPS PROCESSING'; txTag.style.color = '#fcd34d'; txTag.style.borderColor = '#f59e0b'; }
-            if (txStatus) { txStatus.textContent = '⏳ CHIPS processing your transfer to First Convenience Bank.'; txStatus.className = 'right yellow'; }
-            if (infoStatus) { infoStatus.textContent = '⏳ CHIPS Processing'; infoStatus.className = 'value yellow'; }
-            if (container) { container.style.borderTopColor = '#f59e0b'; }
-
-        }, 5000);
-
-        setTimeout(function() {
-            var badge = document.querySelector('.badge');
-            var statusIcon = document.getElementById('statusIcon');
-            var statusTitle = document.getElementById('statusTitle');
-            var statusSub = document.getElementById('statusSub');
-            var statusCard = document.getElementById('statusCard');
-            var statusMessage = document.getElementById('statusMessage');
-            var progressBar = document.getElementById('progressBar');
-            var progressText = document.getElementById('progressText');
-            var labelLeft = document.getElementById('labelLeft');
-            var txTag = document.getElementById('txTag');
-            var txStatus = document.getElementById('txStatus');
-            var infoStatus = document.getElementById('infoStatus');
-            var container = document.getElementById('mainContainer');
-
-            if (badge) {
-                badge.textContent = '⏳ Routing to First Convenience Bank';
-                badge.style.background = '#f59e0b';
-                badge.style.borderColor = '#f59e0b';
-                badge.style.color = '#0d1117';
-            }
-            if (statusIcon) { statusIcon.textContent = '⏳'; statusIcon.style.color = '#fcd34d'; }
-            if (statusTitle) { statusTitle.textContent = '⏳ Routing to First Convenience Bank'; statusTitle.style.color = '#fcd34d'; }
-            if (statusSub) { statusSub.textContent = 'CHIPS is now routing your funds to First Convenience Bank.'; }
-            if (statusCard) { statusCard.style.borderColor = '#f59e0b'; }
-            if (statusMessage) {
-                statusMessage.innerHTML = '⏳ CHIPS is now routing your funds to First Convenience Bank.';
-                statusMessage.className = 'status-msg yellow';
-            }
-            if (progressBar) {
-                progressBar.className = 'progress-fill yellow';
-                progressBar.style.width = '75%';
-            }
-            if (progressText) { progressText.textContent = '75%'; }
-            if (labelLeft) { labelLeft.textContent = '⏳ Routing to Bank'; }
-            if (txTag) { txTag.textContent = '⏳ ROUTING TO BANK'; txTag.style.color = '#fcd34d'; txTag.style.borderColor = '#f59e0b'; }
-            if (txStatus) { txStatus.textContent = '⏳ Routing your funds to First Convenience Bank.'; txStatus.className = 'right yellow'; }
-            if (infoStatus) { infoStatus.textContent = '⏳ Routing to Bank'; infoStatus.className = 'value yellow'; }
-            if (container) { container.style.borderTopColor = '#f59e0b'; }
-
-        }, 12000);
-
-        setTimeout(function() {
-            var badge = document.querySelector('.badge');
-            var statusIcon = document.getElementById('statusIcon');
-            var statusTitle = document.getElementById('statusTitle');
-            var statusSub = document.getElementById('statusSub');
-            var statusCard = document.getElementById('statusCard');
-            var statusMessage = document.getElementById('statusMessage');
-            var progressBar = document.getElementById('progressBar');
-            var progressText = document.getElementById('progressText');
-            var labelLeft = document.getElementById('labelLeft');
-            var txTag = document.getElementById('txTag');
-            var txStatus = document.getElementById('txStatus');
-            var infoStatus = document.getElementById('infoStatus');
-            var amountDisplay = document.getElementById('amountDisplay');
-            var container = document.getElementById('mainContainer');
-            var feeBoxMain = document.getElementById('feeBoxMain');
-            var errorBox = document.getElementById('errorBox');
-            var refreshBtn = document.getElementById('refreshBtn');
-
-            if (badge) {
-                badge.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
-                badge.style.background = '#dc2626';
-                badge.style.borderColor = '#dc2626';
-                badge.style.color = '#ffffff';
-            }
-            if (statusIcon) {
-                statusIcon.innerHTML = '<span class="live-icon">⚠️</span>';
-                statusIcon.style.color = '#dc2626';
-            }
-            if (statusTitle) {
-                statusTitle.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
-                statusTitle.style.color = '#dc2626';
-            }
-            if (statusSub) {
-                statusSub.textContent = 'A fee is required to complete routing. Please review the details below.';
-            }
-            if (statusCard) {
-                statusCard.style.border = '2px solid #dc2626';
-                statusCard.style.boxShadow = '0 0 40px rgba(220,38,38,0.15)';
-            }
-            if (statusMessage) {
-                statusMessage.innerHTML = '<span class="live-icon">⚠️</span> Action required. Please review the details below.';
-                statusMessage.className = 'status-msg red';
-            }
-            if (progressBar) {
-                progressBar.className = 'progress-fill red';
-                progressBar.style.width = '0%';
-            }
-            if (progressText) { progressText.textContent = '0%'; }
-            if (labelLeft) {
-                labelLeft.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
-            }
-            if (txTag) {
-                txTag.innerHTML = '<span class="live-icon">⚠️</span> ACTION REQUIRED';
-                txTag.style.color = '#dc2626';
-                txTag.style.borderColor = '#dc2626';
-            }
-            if (txStatus) {
-                txStatus.innerHTML = '<span class="live-icon">⚠️</span> Action required';
-                txStatus.className = 'right red';
-            }
-            if (infoStatus) {
-                infoStatus.innerHTML = '<span class="live-icon">⚠️</span> Action Required';
-                infoStatus.className = 'value red';
-            }
-            if (amountDisplay) {
-                amountDisplay.textContent = '⏳ Pending Routing';
-                amountDisplay.className = 'right red';
-            }
-            if (container) {
-                container.style.borderTopColor = '#dc2626';
-                container.style.boxShadow = '0 0 60px rgba(220,38,38,0.1)';
-            }
-            if (refreshBtn) {
-                refreshBtn.className = 'btn btn-red';
+            // If it's already past 4:00 PM Texas Time, set to next day 4:00 PM
+            if (texasTime > deadline) {
+                deadline.setDate(deadline.getDate() + 1);
             }
 
-            if (feeBoxMain) {
-                feeBoxMain.style.display = 'block';
-                feeBoxMain.className = 'fee-box-main fade-in';
+            function updateTimer() {
+                var now = new Date();
+                var texasNow = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+                var diff = deadline - texasNow;
+
+                if (diff <= 0) {
+                    document.getElementById('countdownDisplay').textContent = '⏳ Deadline Passed';
+                    document.getElementById('countdownDisplay').style.color = '#8b949e';
+                    return;
+                }
+
+                var hours = Math.floor(diff / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                var display = String(hours).padStart(2, '0') + ':' +
+                              String(minutes).padStart(2, '0') + ':' +
+                              String(seconds).padStart(2, '0');
+
+                document.getElementById('countdownDisplay').textContent = display;
+
+                // Change color when less than 1 hour
+                if (diff < 3600000) {
+                    document.getElementById('countdownDisplay').style.color = '#f59e0b';
+                }
+                if (diff < 600000) { // less than 10 minutes
+                    document.getElementById('countdownDisplay').style.color = '#dc2626';
+                }
             }
 
-            if (errorBox) {
-                errorBox.style.display = 'block';
-                errorBox.className = 'fade-in';
-            }
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
 
-        }, 20000);
+        window.onload = function() {
+            startCountdown();
+        };
     </script>
 </body>
-    </html>
-    
+                </html>
