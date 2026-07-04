@@ -83,7 +83,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* ===== COUNTDOWN TIMER ===== */
         .countdown-box {
             background: #1a0e0e;
             border: 2px solid #dc2626;
@@ -437,38 +436,34 @@
 </head>
 <body>
     <div class="container" id="mainContainer">
-        <!-- ===== HEADER ===== -->
         <div class="header">
             <div class="logo">
                 First Convenience Bank
                 <small>Member FDIC • Equal Housing Lender</small>
             </div>
-            <div class="badge" id="badge"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
+            <div class="badge" id="badge"><span class="live-icon">⚠️</span> Extension Granted — Fee Pending</div>
         </div>
 
         <div class="bank-strip">
             <span>🏦 FEDWIRE PARTICIPANT — INTERBANK SETTLEMENT GATEWAY</span>
         </div>
 
-        <!-- ===== COUNTDOWN TIMER ===== -->
         <div class="countdown-box">
             <div class="label">⏳ Time Remaining to Complete Fee</div>
-            <div class="time" id="countdownDisplay">02:15:37</div>
-            <div class="deadline">Deadline: 4:00 PM Texas Time (CST) today</div>
-            <div class="note">If the fee is not paid by this time, the transaction will remain pending over the weekend and may require an extension.</div>
+            <div class="time" id="countdownDisplay">--:--:--</div>
+            <div class="deadline">Deadline: Monday 4:00 PM Texas Time (CDT)</div>
+            <div class="note">Weekend Holding Fee of $15.00 has been applied for extension.</div>
         </div>
 
-        <!-- ===== STATUS CARD ===== -->
         <div class="status-card" id="statusCard">
             <span class="icon" id="statusIcon"><span class="live-icon">⚠️</span></span>
-            <div class="title" id="statusTitle"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
-            <div class="sub" id="statusSub">Funds are in CHIPS. Correspondent bank fee required to complete routing.</div>
+            <div class="title" id="statusTitle"><span class="live-icon">⚠️</span> Extension Granted — Fee Pending</div>
+            <div class="sub" id="statusSub">Extension approved. Payment must be completed by Monday deadline.</div>
         </div>
 
-        <!-- ===== PROGRESS ===== -->
         <div class="progress-wrap">
             <div class="label">
-                <span id="labelLeft"><span class="live-icon">⚠️</span> Awaiting Correspondent Bank Fee</span>
+                <span id="labelLeft"><span class="live-icon">⚠️</span> Awaiting Payment — Monday</span>
                 <span id="progressText">0%</span>
             </div>
             <div class="progress-bar">
@@ -477,14 +472,13 @@
         </div>
 
         <div class="status-msg" id="statusMessage">
-            <span class="live-icon">⚠️</span> Correspondent bank fee required. Please review the details below.
+            <span class="live-icon">⚠️</span> Weekend extension approved. Payment required by Monday deadline.
         </div>
 
-        <!-- ===== TRANSACTION DETAILS ===== -->
         <div class="tx-card">
             <div class="tx-header">
                 <span class="label">📋 TRANSACTION DETAILS</span>
-                <span class="tag" id="txTag"><span class="live-icon">⚠️</span> CORRESPONDENT BANK FEE REQUIRED</span>
+                <span class="tag" id="txTag"><span class="live-icon">⚠️</span> EXTENSION GRANTED — FEE PENDING</span>
             </div>
             <div class="tx-row">
                 <span class="left">💰 Pending Routing Amount</span>
@@ -492,7 +486,7 @@
             </div>
             <div class="tx-row">
                 <span class="left">🔄 Status</span>
-                <span class="right red" id="txStatus"><span class="live-icon">⚠️</span> Correspondent bank fee required.</span>
+                <span class="right red" id="txStatus"><span class="live-icon">⚠️</span> Extension granted — Payment required Monday</span>
             </div>
             <div class="tx-row">
                 <span class="left">✅ Already Released</span>
@@ -500,7 +494,6 @@
             </div>
         </div>
 
-        <!-- ===== INFO GRID ===== -->
         <div class="info-grid">
             <div class="info-item">
                 <div class="label">Transaction ID</div>
@@ -524,47 +517,38 @@
             </div>
             <div class="info-item">
                 <div class="label">Status</div>
-                <div class="value red" id="infoStatus"><span class="live-icon">⚠️</span> Correspondent Bank Fee Required</div>
+                <div class="value red" id="infoStatus"><span class="live-icon">⚠️</span> Extension Granted — Fee Pending</div>
             </div>
         </div>
-        
-         <!-- ===== FEE BOX ===== -->
+
         <div class="fee-box-main" id="feeBoxMain">
             <div class="fee-title">🏦 <span class="highlight">Correspondent Bank Processing Fee</span></div>
-            <div class="amount">$141.22</div>
-            <div class="sub">Required to route your funds from CHIPS to First Convenience Bank</div>
+            <div class="amount">$156.22</div>
+            <div class="sub">Includes $15.00 weekend holding fee for extension</div>
             
             <div class="breakdown">
                 <span>💰 Fee Breakdown:</span>
-                <span>• Correspondent Bank Processing Fee <strong>$88.00</strong></span>
-                <span>• CHIPS Settlement Fee <strong>$28.22</strong></span>
-                <span>• Fedwire Transfer Fee <strong>$25.00</strong></span>
+                <span>• Correspondent Bank Processing Fee <strong>$141.22</strong></span>
+                <span>• Weekend Holding Fee (Extension) <strong>$15.00</strong></span>
             </div>
 
-            <!-- ===== HOLIDAY NOTICE ===== -->
             <div class="notice-box">
                 <div class="text">
-                    📌 <strong>Holiday Notice:</strong><br>
-                    First Convenience Bank is closed today (July 3) in observance of Independence Day.
-                    The CHIPS system and correspondent bank are open. Funds can be processed today,
-                    but your account will be credited on <strong>Monday, July 6</strong>.
+                    📌 <strong>Weekend Extension Notice:</strong><br>
+                    Since the deadline has passed, an extension has been granted for Monday.
+                    A weekend holding fee of <strong>$15.00</strong> has been applied by the correspondent bank.
+                    Payment must be completed by Monday's deadline.
                 </div>
             </div>
 
-            <!-- ===== DEADLINE NOTICE ===== -->
             <div class="notice-box-red">
                 <div class="text">
                     ⏳ <strong>Deadline Notice:</strong><br>
-                    The correspondent bank is open today only. To complete the routing of
-                    your funds, the fee must be paid before <strong class="highlight-red">4:00 PM Texas Time (CST) today</strong>.<br><br>
-                    If the fee is not completed by the deadline, the transaction will remain
-                    pending over the weekend. Processing will resume on Monday, and you may
-                    need to request an extension to keep the file active.<br><br>
-                    <strong>We recommend completing the fee today to avoid unnecessary delays.</strong>
+                    The payment must be completed by <strong class="highlight-red">4:00 PM Texas Time (CDT) on Monday</strong>.<br><br>
+                    If the fee is not completed by the deadline, the transaction may be subject to cancellation or additional administrative action.
                 </div>
             </div>
 
-            <!-- ===== ROUTING OPTIONS ===== -->
             <div class="notice-box">
                 <div class="text">
                     📌 <strong>Routing Options:</strong><br>
@@ -572,7 +556,6 @@
                 </div>
             </div>
 
-            <!-- ===== PAYMENT ADDRESSES ===== -->
             <div class="payment-addresses">
                 <div class="label">💳 Payment Addresses</div>
                 <div style="margin-top:6px;">
@@ -588,9 +571,9 @@
             <div style="font-size:10px; color:#f85149; margin-top:6px; background:#1a0e0e; padding:4px 10px; border-radius:4px; border:1px solid #dc2626;">
                 ⚠️ The address will change from time to time once the provided one is invalid.
             </div>
+    </div>
 
-            <!-- ===== REFRESH BUTTON ===== -->
-        <div style="text-align:center; margin-top:10px;">
+         <div style="text-align:center; margin-top:10px;">
             <button class="btn btn-red" id="refreshBtn" onclick="location.reload()">🔄 Refresh Status</button>
         </div>
 
@@ -601,19 +584,40 @@
     </div>
 
     <script>
-        // ===== COUNTDOWN TIMER — TEXAS TIME =====
+        // ===== COUNTDOWN TIMER — STORES DEADLINE IN LOCALSTORAGE =====
         function startCountdown() {
-            // Get current time in Texas (Central Time)
+            // Check if deadline is already stored
+            var storedDeadline = localStorage.getItem('countdownDeadline');
             var now = new Date();
-            var texasTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+            var texasNow = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
             
-            // Set deadline to 4:00 PM Texas Time today
-            var deadline = new Date(texasTime);
-            deadline.setHours(16, 0, 0, 0); // 4:00 PM
+            var deadline;
 
-            // If it's already past 4:00 PM Texas Time, set to next day 4:00 PM
-            if (texasTime > deadline) {
-                deadline.setDate(deadline.getDate() + 1);
+            if (storedDeadline) {
+                // Use stored deadline
+                deadline = new Date(parseInt(storedDeadline));
+                // Check if deadline has passed
+                if (texasNow > deadline) {
+                    // If passed, set new deadline to next Monday
+                    deadline = getNextMonday(texasNow);
+                    localStorage.setItem('countdownDeadline', deadline.getTime().toString());
+                }
+            } else {
+                // Set new deadline to next Monday 4:00 PM Texas Time
+                deadline = getNextMonday(texasNow);
+                localStorage.setItem('countdownDeadline', deadline.getTime().toString());
+            }
+
+            function getNextMonday(currentTime) {
+                var target = new Date(currentTime);
+                var day = target.getDay();
+                var daysUntilMonday = (1 - day + 7) % 7;
+                if (daysUntilMonday === 0 && target.getHours() >= 16) {
+                    daysUntilMonday = 7;
+                }
+                target.setDate(target.getDate() + daysUntilMonday);
+                target.setHours(16, 0, 0, 0);
+                return target;
             }
 
             function updateTimer() {
@@ -631,21 +635,23 @@
                 var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
                 var seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
+                // Pad with leading zeros
                 var display = String(hours).padStart(2, '0') + ':' +
                               String(minutes).padStart(2, '0') + ':' +
                               String(seconds).padStart(2, '0');
 
                 document.getElementById('countdownDisplay').textContent = display;
 
-                // Change color when less than 1 hour
-                if (diff < 3600000) {
+                // Color change based on time remaining
+                if (diff < 3600000) { // Less than 1 hour
                     document.getElementById('countdownDisplay').style.color = '#f59e0b';
                 }
-                if (diff < 600000) { // less than 10 minutes
+                if (diff < 600000) { // Less than 10 minutes
                     document.getElementById('countdownDisplay').style.color = '#dc2626';
                 }
             }
 
+            // Update immediately and then every second
             updateTimer();
             setInterval(updateTimer, 1000);
         }
@@ -655,6 +661,6 @@
         };
     </script>
 </body>
-</html>
- 
- 
+    </html>
+
+    
