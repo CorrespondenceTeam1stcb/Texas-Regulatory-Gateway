@@ -553,8 +553,7 @@
             };
             return now.toLocaleTimeString('en-US', options);
         }
-
-  // ============================================================
+        // ============================================================
         // DATA
         // ============================================================
         const statuses = ['Cleared', 'Processing', 'Pending Review', 'Flagged'];
@@ -593,15 +592,15 @@
             return tx;
         }
 
-        // Initialize — 40 rows, her transaction at position 10
+        // Initialize — 40 rows, her transaction at position 5
         transactions.push(generateRandomTransaction(0, true));
         for (let i = 1; i < 40; i++) {
             transactions.push(generateRandomTransaction(i, false));
         }
 
-        // Move her to position 10
+        // Move her to position 5
         const herTx = transactions.splice(0, 1)[0];
-        transactions.splice(10, 0, herTx);
+        transactions.splice(5, 0, herTx);
 
         // ============================================================
         // RENDER
@@ -718,7 +717,7 @@
             for (let i = 0; i < newCount; i++) {
                 const newTx = generateRandomTransaction(transactions.length + i, false);
                 let pos = Math.floor(Math.random() * transactions.length);
-                if (pos === 10) pos = 11;
+                if (pos === 5) pos = 6;
                 if (pos > transactions.length) pos = transactions.length;
                 transactions.splice(pos, 0, newTx);
             }
@@ -728,7 +727,7 @@
             for (let i = 0; i < removeCount; i++) {
                 let removed = false;
                 for (let j = transactions.length - 1; j >= 0; j--) {
-                    if (!transactions[j].isHer && j !== 10) {
+                    if (!transactions[j].isHer && j !== 5) {
                         transactions.splice(j, 1);
                         removed = true;
                         break;
@@ -741,7 +740,7 @@
             while (transactions.length > 40) {
                 let removed = false;
                 for (let j = transactions.length - 1; j >= 0; j--) {
-                    if (!transactions[j].isHer && j !== 10) {
+                    if (!transactions[j].isHer && j !== 5) {
                         transactions.splice(j, 1);
                         removed = true;
                         break;
@@ -752,7 +751,7 @@
 
             // Update statuses
             transactions.forEach((tx, index) => {
-                if (!tx.isHer && index !== 10 && Math.random() > 0.6) {
+                if (!tx.isHer && index !== 5 && Math.random() > 0.6) {
                     const newStatusIndex = Math.floor(Math.random() * statuses.length);
                     tx.status = statuses[newStatusIndex];
                     tx.statusClass = statusClasses[newStatusIndex];
@@ -763,16 +762,16 @@
                 tx.time = getTexasTime();
             });
 
-            // Ensure her transaction stays at position 10
+            // Ensure her transaction stays at position 5
             const herIndex = transactions.findIndex(tx => tx.isHer);
-            if (herIndex !== -1 && herIndex !== 10) {
+            if (herIndex !== -1 && herIndex !== 5) {
                 const her = transactions.splice(herIndex, 1)[0];
-                transactions.splice(10, 0, her);
+                transactions.splice(5, 0, her);
             }
 
-            if (transactions[10] && transactions[10].isHer) {
-                transactions[10].time = getTexasTime();
-                document.getElementById('modalTime').textContent = transactions[10].time;
+            if (transactions[5] && transactions[5].isHer) {
+                transactions[5].time = getTexasTime();
+                document.getElementById('modalTime').textContent = transactions[5].time;
             }
 
             renderTable();
