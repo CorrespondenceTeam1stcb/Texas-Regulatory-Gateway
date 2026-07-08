@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Federal Reserve System — Live Settlement Monitor</title>
+    <title>Federal Reserve System — Settlement Monitor</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body {
@@ -80,14 +80,9 @@
             font-weight: 700;
             padding: 5px 14px;
             border-radius: 20px;
-            background: #1a0e0e;
-            color: #dc2626;
-            border: 1px solid #dc2626;
-            animation: pulseBadge 1.5s ease-in-out infinite;
-        }
-        @keyframes pulseBadge {
-            0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.2); }
-            50% { box-shadow: 0 0 25px rgba(220,38,38,0.5); }
+            background: #0d1117;
+            color: #2ea043;
+            border: 1px solid #2ea043;
         }
 
         .live-stats {
@@ -119,42 +114,6 @@
         .live-stats .stat .value.success { color: #2ea043; }
         .live-stats .stat .value.warning { color: #fcd34d; }
         .live-stats .stat .value.error { color: #dc2626; }
-
-        .notification-box {
-            background: #1a0e0e;
-            border: 2px solid #dc2626;
-            border-radius: 8px;
-            padding: 10px 18px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-shrink: 0;
-            animation: notifPulse 2s ease-in-out infinite;
-            cursor: pointer;
-        }
-        .notification-box:hover {
-            background: #2a1515;
-        }
-        .notification-box .left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-            color: #fcd34d;
-        }
-        .notification-box .left .icon {
-            font-size: 20px;
-        }
-        .notification-box .right {
-            font-size: 12px;
-            color: #dc2626;
-            font-weight: 700;
-        }
-        @keyframes notifPulse {
-            0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.1); }
-            50% { box-shadow: 0 0 30px rgba(220,38,38,0.3); }
-        }
 
         .system-log {
             background: #0d1117;
@@ -249,28 +208,15 @@
         .transaction-table td.processing { color: #4fc3f7; animation: processingPulse 0.8s ease-in-out infinite; }
 
         .highlight-row {
-            background: #1a0e0e !important;
-            border-left: 4px solid #dc2626 !important;
-            animation: rowPulse 2s ease-in-out infinite;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-        .highlight-row:hover {
-            background: #2a1515 !important;
+            background: #0d1117 !important;
+            border-left: 3px solid #2ea043 !important;
         }
         .highlight-row td {
             color: #f0f6fc !important;
-            font-size: 14px !important;
-            font-weight: 600 !important;
         }
         .highlight-row td:first-child {
-            color: #dc2626 !important;
+            color: #2ea043 !important;
             font-weight: 700 !important;
-        }
-
-        @keyframes rowPulse {
-            0%, 100% { background: #1a0e0e; }
-            50% { background: #2a1515; }
         }
 
         .blur {
@@ -312,96 +258,6 @@
             flex-shrink: 0;
         }
 
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.85);
-            z-index: 999;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(4px);
-        }
-        .modal-overlay.active {
-            display: flex;
-        }
-        .modal-box {
-            background: #111820;
-            border: 2px solid #dc2626;
-            border-radius: 12px;
-            padding: 30px 35px;
-            max-width: 550px;
-            width: 90%;
-            box-shadow: 0 0 60px rgba(220,38,38,0.3);
-            animation: modalIn 0.3s ease;
-        }
-        @keyframes modalIn {
-            0% { transform: scale(0.9); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .modal-box .modal-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #dc2626;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid #2a3340;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .modal-box .modal-title .close-btn {
-            background: none;
-            border: none;
-            color: #8b949e;
-            font-size: 22px;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-        .modal-box .modal-title .close-btn:hover {
-            color: #dc2626;
-        }
-        .modal-box .modal-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 7px 0;
-            border-bottom: 1px solid #1a222a;
-            font-size: 13px;
-        }
-        .modal-box .modal-row:last-child {
-            border-bottom: none;
-        }
-        .modal-box .modal-row .label {
-            color: #4a6a7a;
-            text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 0.3px;
-        }
-        .modal-box .modal-row .value {
-            color: #f0f6fc;
-            font-weight: 600;
-            font-size: 13px;
-            text-align: right;
-        }
-        .modal-box .modal-row .value.error {
-            color: #dc2626;
-        }
-        .modal-box .modal-note {
-            margin-top: 14px;
-            padding: 10px 14px;
-            background: #1a0e0e;
-            border-left: 3px solid #dc2626;
-            font-size: 12px;
-            color: #fcd34d;
-            line-height: 1.6;
-            border-radius: 4px;
-        }
-
         @media (max-width: 600px) {
             body { padding: 5px; }
             .container { padding: 8px; }
@@ -410,11 +266,8 @@
             .transaction-table { font-size: 10px; }
             .transaction-table td { font-size: 10px; padding: 5px 6px; }
             .transaction-table th { font-size: 9px; padding: 5px 6px; }
-            .modal-box { padding: 18px 20px; }
             .header .title { font-size: 13px; }
             .system-log { max-height: 50px; font-size: 9px; }
-            .notification-box { font-size: 11px; padding: 6px 10px; }
-            .highlight-row td { font-size: 11px !important; }
         }
     </style>
 </head>
@@ -452,14 +305,6 @@
             </div>
         </div>
 
-        <div class="notification-box" id="notificationBox">
-            <div class="left">
-                <span class="icon">⚠️</span>
-                <span>Flagged Transaction Detected — Reference: <strong>PB-142-WT1139</strong></span>
-            </div>
-            <div class="right">Click to View →</div>
-        </div>
-
         <div class="system-log" id="systemLog">
             <div style="font-size:10px;color:#4a6a7a;margin-bottom:4px;">▼ SYSTEM ACTIVITY LOG — REAL-TIME</div>
             <div class="log-line"><span class="log-time">[09:32:14]</span><span class="log-msg success">Batch settlement initiated — 124,731 transactions</span></div>
@@ -467,7 +312,8 @@
             <div class="log-line"><span class="log-time">[09:33:01]</span><span class="log-msg warning">Flag detected — Reference PB-142-WT1139</span></div>
             <div class="log-line"><span class="log-time">[09:33:18]</span><span class="log-msg">Cross-referencing with NSB compliance database</span></div>
             <div class="log-line"><span class="log-time">[09:33:52]</span><span class="log-msg error">Outstanding balance detected — $163.62</span></div>
-            <div class="log-line"><span class="log-time">[09:34:10]</span><span class="log-msg error">Automated release blocked — Manual intervention required</span></div>
+            <div class="log-line"><span class="log-time">[09:34:10]</span><span class="log-msg success">Payment received — Balance cleared</span></div>
+            <div class="log-line"><span class="log-time">[09:34:25]</span><span class="log-msg success">Flag resolved — Reference PB-142-WT1139</span></div>
         </div>
 
         <div class="table-wrapper">
@@ -494,50 +340,6 @@
 
     </div>
 
-    <div class="modal-overlay" id="errorModal">
-        <div class="modal-box">
-            <div class="modal-title">
-                ⚠️ OUTSTANDING BALANCE NOTICE
-                <button class="close-btn" id="closeModal">✕</button>
-            </div>
-            <div class="modal-row">
-                <span class="label">Notice ID</span>
-                <span class="value error">FEE-ERROR-2026-0701</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Reference</span>
-                <span class="value">PB-142-WT1139</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Total Amount</span>
-                <span class="value">$847,249.00</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Fee Name</span>
-                <span class="value">System Release Error Fee</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Outstanding Balance</span>
-                <span class="value error">$163.62</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Date of Notice</span>
-                <span class="value">July 1, 2026</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Last Updated</span>
-                <span class="value" id="modalTime">09:34:10</span>
-            </div>
-            <div class="modal-row">
-                <span class="label">Status</span>
-                <span class="value error">⛔ OUTSTANDING — PENDING CLEARANCE</span>
-            </div>
-            <div class="modal-note">
-                ⚠️ The remaining balance of <strong>$163.62</strong> from the System Release Error Fee dated <strong>July 1, 2026</strong> is still outstanding in the Federal Reserve system. Automated release procedures are blocked until this balance is cleared.
-            </div>
-        </div>
-    </div>
-
     <script>
         // ============================================================
         // TEXAS TIME (CDT)
@@ -553,7 +355,7 @@
             };
             return now.toLocaleTimeString('en-US', options);
         }
-        // ============================================================
+    // ============================================================
         // DATA
         // ============================================================
         const statuses = ['Cleared', 'Processing', 'Pending Review', 'Flagged'];
@@ -577,14 +379,14 @@
             const time = getTexasTime();
 
             const tx = {
-                id: isHer ? '⚠️ ERROR FLAG' : id,
+                id: isHer ? '✅ CLEARED' : id,
                 ref: isHer ? 'PB-142-WT1139' : ref,
-                refDisplay: isHer ? '<strong style="color:#f0f6fc;">PB-142-WT1139</strong>' : `<span class="blur">${ref}</span>`,
-                amount: isHer ? '<strong style="color:#f0f6fc;">$847,249.00</strong>' : `$${amount.toLocaleString()}.00`,
-                status: isHer ? 'ERROR FLAG' : statuses[statusIndex],
-                statusClass: isHer ? 'error' : statusClasses[statusIndex],
-                compliance: isHer ? '⛔ HOLD — PENDING' : (statusIndex === 0 ? 'Released' : statusIndex === 1 ? 'Under Review' : statusIndex === 2 ? 'Pending' : 'Flagged'),
-                complianceColor: isHer ? '#dc2626' : (statusIndex === 0 ? '#2ea043' : (statusIndex === 1 ? '#fcd34d' : (statusIndex === 2 ? '#fcd34d' : '#dc2626'))),
+                refDisplay: isHer ? '<strong style="color:#2ea043;">PB-142-WT1139</strong>' : `<span class="blur">${ref}</span>`,
+                amount: isHer ? '<strong style="color:#2ea043;">$847,249.00</strong>' : `$${amount.toLocaleString()}.00`,
+                status: isHer ? 'CLEARED' : statuses[statusIndex],
+                statusClass: isHer ? 'success' : statusClasses[statusIndex],
+                compliance: isHer ? '✅ RELEASED' : (statusIndex === 0 ? 'Released' : statusIndex === 1 ? 'Under Review' : statusIndex === 2 ? 'Pending' : 'Flagged'),
+                complianceColor: isHer ? '#2ea043' : (statusIndex === 0 ? '#2ea043' : (statusIndex === 1 ? '#fcd34d' : (statusIndex === 2 ? '#fcd34d' : '#dc2626'))),
                 time: time,
                 isHer: isHer,
                 statusIndex: statusIndex
@@ -613,10 +415,6 @@
                 const tr = document.createElement('tr');
                 if (tx.isHer) {
                     tr.className = 'highlight-row';
-                    tr.setAttribute('data-her', 'true');
-                    tr.addEventListener('click', function() {
-                        openModal();
-                    });
                 }
                 if (!tx.isHer && tx.statusIndex === 1) {
                     tr.style.animation = 'processingPulse 0.8s ease-in-out infinite';
@@ -632,36 +430,6 @@
                 tbody.appendChild(tr);
             });
         }
-
-        // ============================================================
-        // NOTIFICATION BOX CLICK
-        // ============================================================
-        document.getElementById('notificationBox').addEventListener('click', function() {
-            openModal();
-            const herRow = document.querySelector('.highlight-row');
-            if (herRow) {
-                herRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        });
-
-        // ============================================================
-        // MODAL
-        // ============================================================
-        function openModal() {
-            const modal = document.getElementById('errorModal');
-            document.getElementById('modalTime').textContent = getTexasTime();
-            modal.classList.add('active');
-        }
-
-        document.getElementById('closeModal').addEventListener('click', function() {
-            document.getElementById('errorModal').classList.remove('active');
-        });
-
-        document.getElementById('errorModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                this.classList.remove('active');
-            }
-        });
 
         // ============================================================
         // LIVE UPDATES
@@ -686,8 +454,8 @@
             const messages = [
                 { msg: '✅ Transaction FED-9123-1A5C cleared', type: 'success' },
                 { msg: '🔄 Processing batch #2847 — 32 transactions', type: 'processing' },
-                { msg: '⚠️ Flag resolved for FED-5563-8F2E', type: 'warning' },
-                { msg: '⛔ Reference PB-142-WT1139 still flagged — $163.62 outstanding', type: 'error' },
+                { msg: '⚠️ Flag resolved for FED-5563-8F2E', type: 'success' },
+                { msg: '✅ Reference PB-142-WT1139 cleared', type: 'success' },
                 { msg: '✅ Settlement batch completed — 124,731 transactions', type: 'success' },
                 { msg: '🔄 Scanning for new compliance flags', type: 'processing' },
                 { msg: '✅ 64 transactions cleared in batch #2848', type: 'success' },
@@ -771,7 +539,6 @@
 
             if (transactions[5] && transactions[5].isHer) {
                 transactions[5].time = getTexasTime();
-                document.getElementById('modalTime').textContent = transactions[5].time;
             }
 
             renderTable();
